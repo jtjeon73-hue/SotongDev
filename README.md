@@ -2,6 +2,11 @@
 
 개발자·프로그래머 전문 학습 플랫폼
 
+## 운영 URL
+
+- **https://sotong-dev.web.app**
+- (동일) https://sotong-dev.firebaseapp.com
+
 ## 소개
 
 SotongDev는 초보부터 5년 이상 실무·아키텍트·AI 활용까지 체계적으로 학습할 수 있는 Flutter Web 교육 사이트입니다.

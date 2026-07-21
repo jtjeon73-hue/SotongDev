@@ -1,0 +1,29 @@
+{
+  "name": "sotongdev",
+  "version": "1.0.0",
+  "description": "개발자·프로그래머 전문 학습 플랫폼",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jtjeon73-hue/SotongDev.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jtjeon73-hue/SotongDev/issues"
+  },
+  "homepage": "https://github.com/jtjeon73-hue/SotongDev#readme",
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}
