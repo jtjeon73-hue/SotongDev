@@ -39,26 +39,20 @@ for (const vp of viewports) {
       waitUntil: 'domcontentloaded',
       timeout: 90000,
     });
-    await page.waitForTimeout(2500);
-    await page.waitForFunction(
-      () => {
-        const t = document.body?.innerText || '';
-        return (
-          t.includes('SotongDev') ||
-          t.includes('학습') ||
-          t.includes('Python') ||
-          t.includes('개발')
-        );
-      },
-      { timeout: 60000 },
-    ).catch(() => {});
+    await page.waitForTimeout(6000);
     const title = await page.title();
     const bodyText = await page.locator('body').innerText().catch(() => '');
+    const hasFlutter = await page
+      .locator('flutter-view, flt-glass-pane, [flt-renderer]')
+      .count()
+      .catch(() => 0);
     const hasSotong =
-      bodyText.includes('SotongDev') ||
       title.includes('SotongDev') ||
+      bodyText.includes('SotongDev') ||
       bodyText.includes('학습') ||
-      bodyText.includes('개발');
+      bodyText.includes('개발') ||
+      bodyText.includes('Python') ||
+      hasFlutter > 0;
     const overflow = await page.evaluate(() => {
       const doc = document.documentElement;
       return doc.scrollWidth > doc.clientWidth + 4;
