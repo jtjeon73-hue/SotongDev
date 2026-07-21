@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../providers/app_state.dart';
 import '../services/content_repository.dart';
 import '../theme/app_theme.dart';
+import '../theme/responsive.dart';
 import '../widgets/code_block.dart';
 import '../widgets/difficulty_badge.dart';
 import '../widgets/section_card.dart';
@@ -31,9 +32,10 @@ class LessonScreen extends StatelessWidget {
 
     final complete = appState.isLessonComplete(lesson.id);
     final bookmarked = appState.isBookmarked(lesson.id);
+    final isMobile = Breakpoints.isMobile(context);
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.all(isMobile ? 16 : 24),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 900),
@@ -47,13 +49,17 @@ class LessonScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        CompactTitle(
                           lesson.title,
-                          style: Theme.of(context).textTheme.headlineMedium,
+                          maxLines: isMobile ? 2 : 3,
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(fontSize: isMobile ? 22 : null),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           '${lesson.course} · ${lesson.chapter} · ${lesson.section}',
+                          maxLines: isMobile ? 2 : 3,
+                          overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(color: AppColors.textSecondary),
                         ),
@@ -66,6 +72,7 @@ class LessonScreen extends StatelessWidget {
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
+                runSpacing: 4,
                 children: [
                   Chip(label: Text(lesson.domain.label)),
                   Chip(label: Text('${lesson.estimatedMinutes}분')),
@@ -73,7 +80,9 @@ class LessonScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   FilledButton.icon(
                     onPressed: () =>
@@ -85,7 +94,6 @@ class LessonScreen extends StatelessWidget {
                     ),
                     label: Text(complete ? '완료됨' : '완료 표시'),
                   ),
-                  const SizedBox(width: 8),
                   OutlinedButton.icon(
                     onPressed: () => appState.toggleBookmark(lesson.id),
                     icon: Icon(
@@ -93,14 +101,12 @@ class LessonScreen extends StatelessWidget {
                     ),
                     label: const Text('북마크'),
                   ),
-                  if (lesson.quizIds.isNotEmpty) ...[
-                    const SizedBox(width: 8),
+                  if (lesson.quizIds.isNotEmpty)
                     OutlinedButton(
                       onPressed: () =>
                           context.go('/quiz/${lesson.quizIds.first}'),
                       child: const Text('퀴즈 풀기'),
                     ),
-                  ],
                 ],
               ),
               const SizedBox(height: 24),

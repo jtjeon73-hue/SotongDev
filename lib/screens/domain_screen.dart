@@ -7,6 +7,7 @@ import '../models/lesson.dart';
 import '../models/enums.dart';
 import '../providers/app_state.dart';
 import '../services/content_repository.dart';
+import '../theme/responsive.dart';
 import '../widgets/difficulty_badge.dart';
 import '../widgets/section_card.dart';
 
@@ -83,18 +84,41 @@ class _DomainScreenState extends State<DomainScreen> {
       diffDist[l.difficulty] = (diffDist[l.difficulty] ?? 0) + 1;
     }
 
+    final isMobile = Breakpoints.isMobile(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.all(isMobile ? 16 : 24),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 900),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: Theme.of(context).textTheme.headlineMedium),
+              CompactTitle(
+                title,
+                maxLines: isMobile ? 2 : 3,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontSize: isMobile ? 22 : null,
+                ),
+              ),
               const SizedBox(height: 8),
-              Text(description, style: Theme.of(context).textTheme.bodyMedium),
-              const SizedBox(height: 16),
+              if (!isMobile || description.length < 80)
+                Text(
+                  description,
+                  maxLines: isMobile ? 2 : 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              if (!isMobile || description.length < 80)
+                const SizedBox(height: 16),
+              if (isMobile && description.length >= 80) ...[
+                Text(
+                  description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 12),
+              ],
               SectionCard(
                 title: '과정 개요',
                 icon: Icons.school_outlined,

@@ -52,23 +52,28 @@ class _CodeBlockState extends State<CodeBlock> {
             color: AppColors.sidebarBg,
             child: Row(
               children: [
-                _Badge(text: example.exampleType.label),
-                const SizedBox(width: 6),
-                _Badge(text: example.language.toUpperCase()),
-                if (example.filename != null) ...[
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      example.filename!,
-                      style: AppTheme.codeStyle(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+                Flexible(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _Badge(text: example.exampleType.label),
+                        const SizedBox(width: 6),
+                        _Badge(text: example.language.toUpperCase()),
+                        if (example.filename != null) ...[
+                          const SizedBox(width: 8),
+                          Text(
+                            example.filename!,
+                            style: AppTheme.codeStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
-                ] else
-                  const Spacer(),
+                ),
                 IconButton(
                   tooltip: _wrap ? '가로 스크롤' : '줄바꿈',
                   icon: Icon(

@@ -6,6 +6,7 @@ import '../data/menu_catalog.dart';
 import '../models/menu.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import '../theme/responsive.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.child});
@@ -26,43 +27,50 @@ class _AppShellState extends State<AppShell> {
     super.dispose();
   }
 
-  bool get _isMobile => MediaQuery.sizeOf(context).width < 768;
-
-  bool get _isTablet {
-    final w = MediaQuery.sizeOf(context).width;
-    return w >= 768 && w < 1100;
-  }
-
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
     final location = GoRouterState.of(context).uri.toString();
+    final width = MediaQuery.sizeOf(context).width;
+    final isMobile = width < Breakpoints.mobile;
+    final isTablet = width >= Breakpoints.mobile && width < Breakpoints.tablet;
 
-    if (_isMobile) {
+    // Rebuild body on route change so scroll position resets to top.
+    final body = KeyedSubtree(key: ValueKey(location), child: widget.child);
+
+    if (isMobile) {
       return Scaffold(
-        appBar: _buildTopBar(context, appState, showMenu: true),
+        appBar: _buildMobileAppBar(context),
         drawer: Drawer(
-          child: _Sidebar(narrow: false, expanded: _expandedGroups),
+          width: (width * 0.86).clamp(260.0, 320.0),
+          child: _Sidebar(
+            narrow: false,
+            expanded: _expandedGroups,
+            compactBrand: true,
+            closeOnNavigate: true,
+          ),
         ),
-        body: widget.child,
+        body: SafeArea(child: body),
         bottomNavigationBar: _MobileBottomNav(location: location),
       );
     }
 
-    final collapsed = appState.sidebarCollapsed || _isTablet;
+    final collapsed = appState.sidebarCollapsed || isTablet;
     return Scaffold(
       body: Row(
         children: [
           _Sidebar(
             narrow: collapsed,
             expanded: _expandedGroups,
-            width: collapsed ? 72 : (_isTablet ? 220 : 280),
+            width: collapsed ? 72 : (isTablet ? 220 : 280),
+            compactBrand: false,
+            closeOnNavigate: false,
           ),
           Expanded(
             child: Column(
               children: [
-                _buildTopBar(context, appState, showMenu: false),
-                Expanded(child: widget.child),
+                _buildDesktopAppBar(context, appState),
+                Expanded(child: body),
               ],
             ),
           ),
@@ -71,21 +79,55 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  PreferredSizeWidget _buildTopBar(
-    BuildContext context,
-    AppState appState, {
-    required bool showMenu,
-  }) {
+  PreferredSizeWidget _buildMobileAppBar(BuildContext context) {
     return AppBar(
-      leading: showMenu
-          ? null
-          : IconButton(
-              tooltip: appState.sidebarCollapsed ? '사이드바 펼치기' : '사이드바 접기',
-              icon: Icon(
-                appState.sidebarCollapsed ? Icons.menu_open : Icons.menu,
-              ),
-              onPressed: () => appState.toggleSidebarCollapsed(),
+      toolbarHeight: 52,
+      centerTitle: false,
+      titleSpacing: 0,
+      title: InkWell(
+        onTap: () => context.go('/'),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset('assets/icons/logo-192.png', width: 28, height: 28),
+            const SizedBox(width: 8),
+            Text(
+              'SotongDev',
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
             ),
+          ],
+        ),
+      ),
+      actions: [
+        IconButton(
+          tooltip: '검색',
+          icon: const Icon(Icons.search, size: 22),
+          onPressed: () => context.go('/search'),
+        ),
+        IconButton(
+          tooltip: '설정',
+          icon: const Icon(Icons.settings_outlined, size: 22),
+          onPressed: () => context.go('/settings'),
+        ),
+      ],
+    );
+  }
+
+  PreferredSizeWidget _buildDesktopAppBar(
+    BuildContext context,
+    AppState appState,
+  ) {
+    return AppBar(
+      leading: IconButton(
+        tooltip: appState.sidebarCollapsed ? '사이드바 펼치기' : '사이드바 접기',
+        icon: Icon(appState.sidebarCollapsed ? Icons.menu_open : Icons.menu),
+        onPressed: () => appState.toggleSidebarCollapsed(),
+      ),
       title: SizedBox(
         height: 40,
         child: TextField(
@@ -127,12 +169,24 @@ class _Sidebar extends StatelessWidget {
   const _Sidebar({
     required this.narrow,
     required this.expanded,
+    required this.compactBrand,
+    required this.closeOnNavigate,
     this.width = 280,
   });
 
   final bool narrow;
   final Set<String> expanded;
+  final bool compactBrand;
+  final bool closeOnNavigate;
   final double width;
+
+  void _go(BuildContext context, String route) {
+    if (closeOnNavigate) {
+      navigateFromMenu(context, route);
+    } else {
+      context.go(route);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -144,13 +198,19 @@ class _Sidebar extends StatelessWidget {
         width: width,
         child: Column(
           children: [
-            _BrandHeader(narrow: narrow),
-            if (!narrow) ...[
-              _QuickNav(narrow: narrow),
+            _BrandHeader(
+              narrow: narrow,
+              compact: compactBrand,
+              onTap: () => _go(context, '/'),
+            ),
+            if (!narrow && !compactBrand) ...[
+              _QuickNav(narrow: narrow, onNavigate: (r) => _go(context, r)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
                 child: Text(
                   '개발자·프로그래머 전문 학습 플랫폼',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textMuted,
                     fontSize: 11,
@@ -158,6 +218,8 @@ class _Sidebar extends StatelessWidget {
                 ),
               ),
             ],
+            if (!narrow && compactBrand)
+              _QuickNav(narrow: narrow, onNavigate: (r) => _go(context, r)),
             if (appState.bookmarkedLessons.isNotEmpty && !narrow)
               _SidebarSection(
                 title: '즐겨찾기',
@@ -166,8 +228,8 @@ class _Sidebar extends StatelessWidget {
                     return _SidebarLink(
                       narrow: narrow,
                       label: l.title,
-                      route: '/lesson/${l.id}',
                       icon: Icons.bookmark,
+                      onTap: () => _go(context, '/lesson/${l.id}'),
                     );
                   }).toList(),
                 ),
@@ -180,8 +242,8 @@ class _Sidebar extends StatelessWidget {
                     return _SidebarLink(
                       narrow: narrow,
                       label: l.title,
-                      route: '/lesson/${l.id}',
                       icon: Icons.history,
+                      onTap: () => _go(context, '/lesson/${l.id}'),
                     );
                   }).toList(),
                 ),
@@ -195,6 +257,7 @@ class _Sidebar extends StatelessWidget {
                       group: group,
                       narrow: narrow,
                       initiallyExpanded: expanded.contains(group.id),
+                      onNavigate: (route) => _go(context, route),
                     ),
                 ],
               ),
@@ -207,9 +270,10 @@ class _Sidebar extends StatelessWidget {
 }
 
 class _QuickNav extends StatelessWidget {
-  const _QuickNav({required this.narrow});
+  const _QuickNav({required this.narrow, required this.onNavigate});
 
   final bool narrow;
+  final ValueChanged<String> onNavigate;
 
   @override
   Widget build(BuildContext context) {
@@ -223,27 +287,27 @@ class _QuickNav extends StatelessWidget {
           _SidebarLink(
             narrow: narrow,
             label: '전체 검색',
-            route: '/search',
             icon: Icons.search,
+            onTap: () => onNavigate('/search'),
           ),
           if (continueLesson != null)
             _SidebarLink(
               narrow: narrow,
               label: '학습 이어하기',
-              route: '/lesson/${continueLesson.id}',
               icon: Icons.play_circle_outline,
+              onTap: () => onNavigate('/lesson/${continueLesson.id}'),
             ),
           _SidebarLink(
             narrow: narrow,
             label: '최근 학습',
-            route: '/progress',
             icon: Icons.history,
+            onTap: () => onNavigate('/progress'),
           ),
           _SidebarLink(
             narrow: narrow,
             label: '북마크',
-            route: '/bookmarks',
             icon: Icons.bookmark_outline,
+            onTap: () => onNavigate('/bookmarks'),
           ),
         ],
       ),
@@ -252,22 +316,28 @@ class _QuickNav extends StatelessWidget {
 }
 
 class _BrandHeader extends StatelessWidget {
-  const _BrandHeader({required this.narrow});
+  const _BrandHeader({
+    required this.narrow,
+    required this.compact,
+    required this.onTap,
+  });
 
   final bool narrow;
+  final bool compact;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () => context.go('/'),
+      onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(compact ? 12 : 16),
         child: Row(
           children: [
             Image.asset(
               'assets/icons/logo-192.png',
-              width: narrow ? 36 : 40,
-              height: narrow ? 36 : 40,
+              width: narrow || compact ? 32 : 40,
+              height: narrow || compact ? 32 : 40,
             ),
             if (!narrow) ...[
               const SizedBox(width: 12),
@@ -277,17 +347,24 @@ class _BrandHeader extends StatelessWidget {
                   children: [
                     Text(
                       'SotongDev',
+                      maxLines: 1,
+                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                         color: AppColors.white,
                       ),
                     ),
-                    Text(
-                      'Developer Learning',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.electricBlue,
+                    if (!compact)
+                      Text(
+                        'Developer Learning',
+                        maxLines: 1,
+                        softWrap: false,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AppColors.electricBlue,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -314,6 +391,8 @@ class _SidebarSection extends StatelessWidget {
         children: [
           Text(
             title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textMuted,
               letterSpacing: 0.8,
@@ -331,14 +410,14 @@ class _SidebarLink extends StatelessWidget {
   const _SidebarLink({
     required this.narrow,
     required this.label,
-    required this.route,
     required this.icon,
+    required this.onTap,
   });
 
   final bool narrow;
   final String label;
-  final String route;
   final IconData icon;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -352,9 +431,10 @@ class _SidebarLink extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
+              softWrap: false,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-      onTap: () => context.go(route),
+      onTap: onTap,
     );
   }
 }
@@ -363,12 +443,14 @@ class _MenuGroupTile extends StatefulWidget {
   const _MenuGroupTile({
     required this.group,
     required this.narrow,
+    required this.onNavigate,
     this.initiallyExpanded = false,
   });
 
   final MenuGroup group;
   final bool narrow;
   final bool initiallyExpanded;
+  final ValueChanged<String> onNavigate;
 
   @override
   State<_MenuGroupTile> createState() => _MenuGroupTileState();
@@ -387,11 +469,15 @@ class _MenuGroupTileState extends State<_MenuGroupTile> {
             .map(
               (item) => PopupMenuItem(
                 value: item,
-                child: Text('${item.number}. ${item.title}'),
+                child: Text(
+                  '${item.number}. ${item.title}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             )
             .toList(),
-        onSelected: (item) => context.go(item.route),
+        onSelected: (item) => widget.onNavigate(item.route),
       );
     }
 
@@ -404,6 +490,9 @@ class _MenuGroupTileState extends State<_MenuGroupTile> {
         childrenPadding: EdgeInsets.zero,
         title: Text(
           widget.group.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          softWrap: false,
           style: Theme.of(
             context,
           ).textTheme.labelLarge?.copyWith(color: AppColors.textSecondary),
@@ -415,9 +504,11 @@ class _MenuGroupTileState extends State<_MenuGroupTile> {
             contentPadding: const EdgeInsets.only(left: 28, right: 12),
             title: Text(
               '${item.number.toString().padLeft(2, '0')}. ${item.title}',
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-            onTap: () => context.go(item.route),
+            onTap: () => widget.onNavigate(item.route),
           );
         }).toList(),
       ),

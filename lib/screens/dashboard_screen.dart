@@ -7,6 +7,7 @@ import '../models/enums.dart';
 import '../providers/app_state.dart';
 import '../services/content_repository.dart';
 import '../theme/app_theme.dart';
+import '../theme/responsive.dart';
 import '../widgets/difficulty_badge.dart';
 import '../widgets/section_card.dart';
 
@@ -19,8 +20,9 @@ class DashboardScreen extends StatelessWidget {
     final repo = ContentRepository.instance;
     final now = DateTime.now();
 
+    final isMobile = Breakpoints.isMobile(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.all(isMobile ? 16 : 24),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1200),
@@ -28,7 +30,7 @@ class DashboardScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _HeroHeader(appState: appState),
-              const SizedBox(height: 24),
+              SizedBox(height: isMobile ? 16 : 24),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final wide = constraints.maxWidth > 900;
@@ -36,8 +38,9 @@ class DashboardScreen extends StatelessWidget {
                     direction: wide ? Axis.horizontal : Axis.vertical,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        flex: 2,
+                      Flexible(
+                        flex: wide ? 2 : 0,
+                        fit: wide ? FlexFit.tight : FlexFit.loose,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -155,7 +158,8 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: wide ? 24 : 0, height: wide ? 0 : 24),
-                      Expanded(
+                      Flexible(
+                        fit: wide ? FlexFit.tight : FlexFit.loose,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -332,55 +336,87 @@ class _HeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Breakpoints.isMobile(context);
+    final startButton = FilledButton.icon(
+      onPressed: () {
+        final lesson = appState.continueLesson;
+        if (lesson != null) {
+          context.go('/lesson/${lesson.id}');
+        } else {
+          context.go('/roadmap');
+        }
+      },
+      icon: const Icon(Icons.play_arrow),
+      label: const Text('학습 시작'),
+    );
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.all(isMobile ? 14 : 24),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [AppColors.navySurface, AppColors.deepNavy],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(isMobile ? 12 : 16),
         border: Border.all(color: AppColors.border),
       ),
-      child: Row(
-        children: [
-          Image.asset('assets/icons/logo-192.png', width: 56, height: 56),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
+      child: isMobile
+          ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'SotongDev',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
+                Row(
+                  children: [
+                    Image.asset(
+                      'assets/icons/logo-192.png',
+                      width: 36,
+                      height: 36,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: CompactTitle(
+                        'SotongDev',
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                SizedBox(width: double.infinity, child: startButton),
+              ],
+            )
+          : Row(
+              children: [
+                Image.asset('assets/icons/logo-192.png', width: 56, height: 56),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CompactTitle(
+                        'SotongDev',
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                      Text(
+                        '개발자·프로그래머 전문 학습 플랫폼',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Text(
-                  '개발자·프로그래머 전문 학습 플랫폼',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
+                startButton,
               ],
             ),
-          ),
-          FilledButton.icon(
-            onPressed: () {
-              final lesson = appState.continueLesson;
-              if (lesson != null) {
-                context.go('/lesson/${lesson.id}');
-              } else {
-                context.go('/roadmap');
-              }
-            },
-            icon: const Icon(Icons.play_arrow),
-            label: const Text('학습 시작'),
-          ),
-        ],
-      ),
     );
   }
 }
