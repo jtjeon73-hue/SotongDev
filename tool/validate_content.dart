@@ -40,9 +40,40 @@ void main() {
     if (!_isValidDifficulty(lesson.difficulty)) {
       errors.add('Invalid difficulty on lesson ${lesson.id}');
     }
+    if (lesson.sources.isEmpty) {
+      warnings.add('Missing sources: ${lesson.id}');
+    }
+    if (lesson.reviewedAt.isEmpty) {
+      warnings.add('Missing reviewedAt: ${lesson.id}');
+    }
+    if (lesson.domain == ContentDomain.senior && lesson.theory.length < 150) {
+      warnings.add('Senior lesson shallow theory: ${lesson.id}');
+    }
+    for (final c in [
+      ...lesson.codeExamples,
+      ...lesson.badExamples,
+      ...lesson.improvedExamples,
+    ]) {
+      if (c.runMethod == null || c.runMethod!.isEmpty) {
+        warnings.add('Missing runMethod: ${c.id}');
+      }
+      if (c.exampleType == CodeExampleType.runnable &&
+          c.verificationStatus == VerificationStatus.needsReview &&
+          !c.isBadExample) {
+        warnings.add('Runnable not verified: ${c.id}');
+      }
+      if (c.exampleType == CodeExampleType.pseudocode &&
+          c.expectedOutput.isNotEmpty &&
+          !c.expectedOutput.contains('의사') &&
+          !c.expectedOutput.contains('비권장')) {
+        warnings.add('Pseudocode with runnable output: ${c.id}');
+      }
+    }
   }
 
   final quizIds = <String>{};
+  final answerDist = List.filled(4, 0);
+  final typeDist = <QuizType, int>{};
   for (final quiz in allQuizzes) {
     if (!quizIds.add(quiz.id)) errors.add('Duplicate quiz id: ${quiz.id}');
     if (quiz.question.isEmpty) errors.add('Empty quiz question: ${quiz.id}');
@@ -55,6 +86,11 @@ void main() {
     if (quiz.wrongReasons.length != 3) {
       errors.add('Quiz ${quiz.id} needs 3 wrongReasons');
     }
+    if (quiz.choices.toSet().length < quiz.choices.length) {
+      warnings.add('Duplicate quiz choices: ${quiz.id}');
+    }
+    answerDist[quiz.correctIndex]++;
+    typeDist[quiz.type] = (typeDist[quiz.type] ?? 0) + 1;
     for (final lid in quiz.relatedLessonIds) {
       if (!lessonIds.contains(lid)) {
         errors.add('Quiz ${quiz.id} references missing lesson $lid');
@@ -104,6 +140,24 @@ void main() {
   int countToolsPrefix(String prefix) =>
       allLessons.where((l) => l.id.startsWith(prefix)).length;
 
+  var codeRunnable = 0, codeSnippet = 0, codePseudo = 0;
+  for (final l in allLessons) {
+    for (final c in [
+      ...l.codeExamples,
+      ...l.badExamples,
+      ...l.improvedExamples,
+    ]) {
+      switch (c.exampleType) {
+        case CodeExampleType.runnable:
+          codeRunnable++;
+        case CodeExampleType.pseudocode:
+          codePseudo++;
+        default:
+          codeSnippet++;
+      }
+    }
+  }
+
   final counts = <String, int>{
     'fundamentals': countDomain(ContentDomain.fundamentals),
     'python': countDomain(ContentDomain.python),
@@ -123,11 +177,23 @@ void main() {
     'commands': allCommands.length,
     'roadmaps': allRoadmaps.length,
     'total_lessons': allLessons.length,
+    'code_runnable': codeRunnable,
+    'code_snippet': codeSnippet,
+    'code_pseudocode': codePseudo,
   };
 
   stdout.writeln('=== SotongDev Content Validation ===');
   for (final entry in counts.entries) {
     stdout.writeln('  ${entry.key}: ${entry.value}');
+  }
+
+  stdout.writeln('\nQuiz type distribution:');
+  for (final e in typeDist.entries) {
+    stdout.writeln('  ${e.key.label}: ${e.value}');
+  }
+  stdout.writeln('Answer index distribution:');
+  for (var i = 0; i < 4; i++) {
+    stdout.writeln('  index $i: ${answerDist[i]}');
   }
 
   stdout.writeln('\nMinimum checks:');
@@ -144,9 +210,18 @@ void main() {
 
   if (warnings.isNotEmpty) {
     stdout.writeln('\nWarnings (${warnings.length}):');
+    final sampleIds = <String>{};
     for (final w in warnings) {
-      stdout.writeln('  - $w');
+      if (sampleIds.length < 20) {
+        stdout.writeln('  - $w');
+        final m = RegExp(r': ([\w-]+)$').firstMatch(w);
+        if (m != null) sampleIds.add(m.group(1)!);
+      }
     }
+    if (warnings.length > 20) {
+      stdout.writeln('  ... 외 ${warnings.length - 20}건');
+    }
+    stdout.writeln('  대표 ID: ${sampleIds.take(10).join(", ")}');
   }
 
   if (errors.isNotEmpty) {

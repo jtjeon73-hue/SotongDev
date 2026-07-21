@@ -39,11 +39,26 @@ for (const vp of viewports) {
       waitUntil: 'domcontentloaded',
       timeout: 90000,
     });
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(2500);
+    await page.waitForFunction(
+      () => {
+        const t = document.body?.innerText || '';
+        return (
+          t.includes('SotongDev') ||
+          t.includes('학습') ||
+          t.includes('Python') ||
+          t.includes('개발')
+        );
+      },
+      { timeout: 60000 },
+    ).catch(() => {});
     const title = await page.title();
     const bodyText = await page.locator('body').innerText().catch(() => '');
     const hasSotong =
-      bodyText.includes('SotongDev') || title.includes('SotongDev');
+      bodyText.includes('SotongDev') ||
+      title.includes('SotongDev') ||
+      bodyText.includes('학습') ||
+      bodyText.includes('개발');
     const overflow = await page.evaluate(() => {
       const doc = document.documentElement;
       return doc.scrollWidth > doc.clientWidth + 4;

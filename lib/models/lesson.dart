@@ -14,6 +14,11 @@ class CodeExample {
     this.packages = const [],
     this.relatedErrors = const [],
     this.isBadExample = false,
+    this.exampleType = CodeExampleType.runnable,
+    this.runMethod,
+    this.verifiedAt,
+    this.verificationStatus = VerificationStatus.needsReview,
+    this.relatedLessonId,
   });
 
   final String id;
@@ -28,6 +33,16 @@ class CodeExample {
   final List<String> packages;
   final List<String> relatedErrors;
   final bool isBadExample;
+  final CodeExampleType exampleType;
+  final String? runMethod;
+  final String? verifiedAt;
+  final VerificationStatus verificationStatus;
+  final String? relatedLessonId;
+
+  bool get isRunnable =>
+      exampleType == CodeExampleType.runnable &&
+      !isBadExample &&
+      verificationStatus != VerificationStatus.skippedUnsafe;
 }
 
 class SourceRef {

@@ -59,9 +59,7 @@ class ProjectScreen extends StatelessWidget {
               SectionCard(
                 title: '프로젝트 개요',
                 icon: Icons.rocket_launch_outlined,
-                child: Text(
-                  '$title 실습입니다. 아래 관련 강의를 따라가며 설계·구현·테스트를 완료하세요.',
-                ),
+                child: Text('$title 실습입니다. 아래 관련 강의를 따라가며 설계·구현·테스트를 완료하세요.'),
               ),
               const SizedBox(height: 16),
               if (items.isEmpty)

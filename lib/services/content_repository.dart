@@ -4,6 +4,7 @@ import '../models/glossary.dart';
 import '../models/lesson.dart';
 import '../models/quiz.dart';
 import '../models/roadmap.dart';
+import 'search_service.dart';
 
 /// Singleton access to all learning content.
 class ContentRepository {
@@ -55,12 +56,15 @@ class ContentRepository {
 
   List<Lesson> searchLessons(String query) {
     if (query.trim().isEmpty) return lessons;
-    final q = query.toLowerCase();
-    return lessons.where((l) {
-      return l.title.toLowerCase().contains(q) ||
-          l.summary.toLowerCase().contains(q) ||
-          l.tags.any((t) => t.toLowerCase().contains(q));
-    }).toList();
+    return searchAll(lessons, quizzes, terms, query)
+        .where((r) => r.kind == 'lesson')
+        .map((r) => lessonById(r.id))
+        .whereType<Lesson>()
+        .toList();
+  }
+
+  List<SearchResult> searchAllResults(String query) {
+    return searchAll(lessons, quizzes, terms, query);
   }
 
   List<QuizQuestion> searchQuizzes(String query) {
@@ -68,6 +72,7 @@ class ContentRepository {
     final q = query.toLowerCase();
     return quizzes.where((quiz) {
       return quiz.question.toLowerCase().contains(q) ||
+          quiz.explanation.toLowerCase().contains(q) ||
           quiz.tags.any((t) => t.toLowerCase().contains(q));
     }).toList();
   }

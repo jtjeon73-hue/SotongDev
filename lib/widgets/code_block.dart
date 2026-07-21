@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/lesson.dart';
+import '../models/enums.dart';
 import '../theme/app_theme.dart';
 
 class CodeBlock extends StatefulWidget {
@@ -51,6 +52,8 @@ class _CodeBlockState extends State<CodeBlock> {
             color: AppColors.sidebarBg,
             child: Row(
               children: [
+                _Badge(text: example.exampleType.label),
+                const SizedBox(width: 6),
                 _Badge(text: example.language.toUpperCase()),
                 if (example.filename != null) ...[
                   const SizedBox(width: 8),
@@ -84,6 +87,27 @@ class _CodeBlockState extends State<CodeBlock> {
               ],
             ),
           ),
+          if (example.runMethod != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(
+                '실행: ${example.runMethod}',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.textMuted),
+              ),
+            ),
+          if (example.verifiedAt != null ||
+              example.verificationStatus != VerificationStatus.needsReview)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(
+                '검증: ${example.verificationStatus.label}${example.verifiedAt != null ? ' (${example.verifiedAt})' : ''}',
+                style: Theme.of(
+                  context,
+                ).textTheme.labelSmall?.copyWith(color: AppColors.teal),
+              ),
+            ),
           if (example.title != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),

@@ -3,9 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../models/enums.dart';
-import '../models/lesson.dart';
 import '../providers/app_state.dart';
 import '../services/content_repository.dart';
+import '../services/search_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/difficulty_badge.dart';
 import '../widgets/section_card.dart';
@@ -46,41 +46,53 @@ class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
-  List<Lesson> _filterLessons(AppState appState) {
-    var results = ContentRepository.instance.searchLessons(_controller.text);
+  List<SearchResult> _searchResults() {
+    final q = _controller.text.trim();
+    if (q.isEmpty) return [];
+    return ContentRepository.instance.searchAllResults(q);
+  }
+
+  List<SearchResult> _filterResults(
+    List<SearchResult> results,
+    AppState appState,
+  ) {
+    var filtered = results;
     if (_domain != null) {
-      results = results.where((l) => l.domain == _domain).toList();
+      filtered = filtered.where((r) => r.domain == _domain).toList();
     }
     if (_difficulty != null) {
-      results = results.where((l) => l.difficulty == _difficulty).toList();
+      filtered = filtered.where((r) => r.difficulty == _difficulty).toList();
     }
     if (_career != null) {
-      results = results.where((l) => l.careerLevel == _career).toList();
-    }
-    if (_importance != null) {
-      results = results.where((l) => l.importance == _importance).toList();
-    }
-    if (_maxMinutes != null) {
-      results = results
-          .where((l) => l.estimatedMinutes <= _maxMinutes!)
-          .toList();
+      filtered = filtered.where((r) => r.careerLevel == _career).toList();
     }
     if (_completed == true) {
-      results = results.where((l) => appState.isLessonComplete(l.id)).toList();
+      filtered = filtered.where((r) {
+        final lid = r.lessonId ?? r.id;
+        return r.kind == 'lesson' && appState.isLessonComplete(lid);
+      }).toList();
     } else if (_completed == false) {
-      results = results.where((l) => !appState.isLessonComplete(l.id)).toList();
+      filtered = filtered.where((r) {
+        final lid = r.lessonId ?? r.id;
+        return r.kind == 'lesson' && !appState.isLessonComplete(lid);
+      }).toList();
     }
     if (_bookmarked == true) {
-      results = results.where((l) => appState.isBookmarked(l.id)).toList();
+      filtered = filtered.where((r) {
+        final lid = r.lessonId ?? r.id;
+        return r.kind == 'lesson' && appState.isBookmarked(lid);
+      }).toList();
     }
-    return results;
+    return filtered;
   }
 
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
-    final results = _filterLessons(appState);
-    final quizzes = ContentRepository.instance.searchQuizzes(_controller.text);
+    final allResults = _searchResults();
+    final results = _filterResults(allResults, appState);
+    final lessonCount = results.where((r) => r.kind == 'lesson').length;
+    final quizCount = results.where((r) => r.kind == 'quiz').length;
 
     return Padding(
       padding: const EdgeInsets.all(24),
@@ -182,14 +194,14 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                '레슨 ${results.length} · 퀴즈 ${quizzes.length}',
+                '레슨 $lessonCount · 퀴즈 $quizCount · 용어 ${results.where((r) => r.kind == 'term').length}',
                 style: Theme.of(
                   context,
                 ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 12),
               Expanded(
-                child: results.isEmpty && quizzes.isEmpty
+                child: results.isEmpty
                     ? EmptyContentPlaceholder(
                         message: _controller.text.isEmpty
                             ? '검색어를 입력하거나 필터를 선택하세요'
@@ -197,31 +209,9 @@ class _SearchScreenState extends State<SearchScreen> {
                       )
                     : ListView(
                         children: [
-                          if (results.isNotEmpty) ...[
-                            Text(
-                              '레슨',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 8),
-                            ...results.map((l) => _ResultTile(lesson: l)),
-                          ],
-                          if (quizzes.isNotEmpty) ...[
-                            const SizedBox(height: 16),
-                            Text(
-                              '퀴즈',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 8),
-                            ...quizzes.map(
-                              (q) => ListTile(
-                                title: Text(q.question),
-                                trailing: DifficultyBadge(
-                                  difficulty: q.difficulty,
-                                  compact: true,
-                                ),
-                                onTap: () => context.go('/quiz/${q.id}'),
-                              ),
-                            ),
+                          for (final r in results) ...[
+                            _SearchResultTile(result: r),
+                            const SizedBox(height: 4),
                           ],
                         ],
                       ),
@@ -271,33 +261,66 @@ class _FilterChip<T> extends StatelessWidget {
   }
 }
 
-class _ResultTile extends StatelessWidget {
-  const _ResultTile({required this.lesson});
+class _SearchResultTile extends StatelessWidget {
+  const _SearchResultTile({required this.result});
 
-  final Lesson lesson;
+  final SearchResult result;
 
   @override
   Widget build(BuildContext context) {
     final appState = context.watch<AppState>();
+    final lessonId = result.lessonId ?? result.id;
+    final route = switch (result.kind) {
+      'quiz' => '/quiz/${result.id}',
+      'term' => '/glossary',
+      _ => '/lesson/$lessonId',
+    };
+
     return Card(
       child: ListTile(
-        title: Text(lesson.title),
-        subtitle: Text('${lesson.domain.label} · ${lesson.estimatedMinutes}분'),
+        leading: Icon(_iconForKind(result.kind)),
+        title: Text(result.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(result.subtitle),
+            const SizedBox(height: 4),
+            Text(
+              result.snippet,
+              style: Theme.of(context).textTheme.bodySmall,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (appState.isLessonComplete(lesson.id))
+            if (result.kind == 'lesson' && appState.isLessonComplete(lessonId))
               const Icon(
                 Icons.check_circle,
                 color: AppColors.success,
                 size: 18,
               ),
-            const SizedBox(width: 8),
-            DifficultyBadge(difficulty: lesson.difficulty, compact: true),
+            if (result.kind == 'lesson' && appState.isBookmarked(lessonId))
+              const Padding(
+                padding: EdgeInsets.only(left: 4),
+                child: Icon(Icons.bookmark, color: AppColors.teal, size: 18),
+              ),
+            if (result.difficulty != null) ...[
+              const SizedBox(width: 8),
+              DifficultyBadge(difficulty: result.difficulty!, compact: true),
+            ],
           ],
         ),
-        onTap: () => context.go('/lesson/${lesson.id}'),
+        onTap: () => context.go(route),
       ),
     );
   }
+
+  IconData _iconForKind(String kind) => switch (kind) {
+    'quiz' => Icons.quiz_outlined,
+    'term' => Icons.menu_book_outlined,
+    _ => Icons.school_outlined,
+  };
 }

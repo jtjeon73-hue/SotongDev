@@ -146,6 +146,7 @@ class _Sidebar extends StatelessWidget {
           children: [
             _BrandHeader(narrow: narrow),
             if (!narrow) ...[
+              _QuickNav(narrow: narrow),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
                 child: Text(
@@ -200,6 +201,51 @@ class _Sidebar extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _QuickNav extends StatelessWidget {
+  const _QuickNav({required this.narrow});
+
+  final bool narrow;
+
+  @override
+  Widget build(BuildContext context) {
+    final appState = context.watch<AppState>();
+    final continueLesson = appState.continueLesson;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+      child: Column(
+        children: [
+          _SidebarLink(
+            narrow: narrow,
+            label: '전체 검색',
+            route: '/search',
+            icon: Icons.search,
+          ),
+          if (continueLesson != null)
+            _SidebarLink(
+              narrow: narrow,
+              label: '학습 이어하기',
+              route: '/lesson/${continueLesson.id}',
+              icon: Icons.play_circle_outline,
+            ),
+          _SidebarLink(
+            narrow: narrow,
+            label: '최근 학습',
+            route: '/progress',
+            icon: Icons.history,
+          ),
+          _SidebarLink(
+            narrow: narrow,
+            label: '북마크',
+            route: '/bookmarks',
+            icon: Icons.bookmark_outline,
+          ),
+        ],
       ),
     );
   }

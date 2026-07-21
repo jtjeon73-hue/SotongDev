@@ -60,11 +60,38 @@ enum Importance {
 }
 
 enum ReviewStatus {
-  verified('최신 확인'),
-  needsReview('재검토 필요'),
+  verified('검토 완료'),
+  generalConcept('일반 개념'),
+  versionCheck('버전 확인 필요'),
+  needsReview('최신 확인 필요'),
+  deprecatedApi('사용 중단 API'),
+  experimental('실험적 기능'),
   draft('초안');
 
   const ReviewStatus(this.label);
+  final String label;
+}
+
+enum CodeExampleType {
+  runnable('실행 가능'),
+  snippet('부분 코드'),
+  widget('Flutter Widget'),
+  configuration('설정 파일'),
+  command('터미널 명령'),
+  pseudocode('의사코드'),
+  incorrect('잘못된 코드');
+
+  const CodeExampleType(this.label);
+  final String label;
+}
+
+enum VerificationStatus {
+  verified('실행 검증 완료'),
+  staticOnly('정적 검사만'),
+  needsReview('검증 필요'),
+  skippedUnsafe('안전상 실행 생략');
+
+  const VerificationStatus(this.label);
   final String label;
 }
 

@@ -3009,8 +3009,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-clean-names',
     term: 'Clean Names',
-    definition: '의도 드러내기.',
-    easyExplanation: '이름만 봐도 역할.',
+    definition:
+        '의도 드러내기. 5년 이상 경력에서는 \'의미 있는 이름\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '이름만 봐도 역할. 팀이 커질수록 \'의미 있는 이름\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-clean-names'],
     relatedTermIds: const <String>[],
@@ -3020,8 +3022,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-small-functions',
     term: 'Small Functions',
-    definition: '한 가지 일.',
-    easyExplanation: '레고 조각.',
+    definition:
+        '한 가지 일. 5년 이상 경력에서는 \'작은 함수\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation: '레고 조각. 팀이 커질수록 \'작은 함수\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-small-functions'],
     relatedTermIds: const <String>[],
@@ -3031,8 +3034,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-solid-s',
     term: 'Solid S',
-    definition: '변경 이유 하나.',
-    easyExplanation: '한 사람 한 역할.',
+    definition:
+        '변경 이유 하나. 5년 이상 경력에서는 \'SRP 단일 책임\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '한 사람 한 역할. 팀이 커질수록 \'SRP 단일 책임\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-solid-s'],
     relatedTermIds: const <String>[],
@@ -3042,8 +3047,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-solid-o',
     term: 'Solid O',
-    definition: '확장에 열림.',
-    easyExplanation: '플러그 추가.',
+    definition:
+        '확장에 열림. 5년 이상 경력에서는 \'OCP 개방폐쇄\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '플러그 추가. 팀이 커질수록 \'OCP 개방폐쇄\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-solid-o'],
     relatedTermIds: const <String>[],
@@ -3053,8 +3060,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-solid-l',
     term: 'Solid L',
-    definition: 'subtype substitutable.',
-    easyExplanation: '계약 유지.',
+    definition:
+        'subtype substitutable. 5년 이상 경력에서는 \'LSP 리스코프\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '계약 유지. 팀이 커질수록 \'LSP 리스코프\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-solid-l'],
     relatedTermIds: const <String>[],
@@ -3064,8 +3073,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-solid-i',
     term: 'Solid I',
-    definition: 'fat interface split.',
-    easyExplanation: '필요 API만.',
+    definition:
+        'fat interface split. 5년 이상 경력에서는 \'ISP 분리\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '필요 API만. 팀이 커질수록 \'ISP 분리\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-solid-i'],
     relatedTermIds: const <String>[],
@@ -3075,8 +3086,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-solid-d',
     term: 'Solid D',
-    definition: 'abstraction depend.',
-    easyExplanation: '구현이 아닌 계약.',
+    definition:
+        'abstraction depend. 5년 이상 경력에서는 \'DIP 의존 역전\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '구현이 아닌 계약. 팀이 커질수록 \'DIP 의존 역전\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-solid-d'],
     relatedTermIds: const <String>[],
@@ -3086,8 +3099,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-refactor-catalog',
     term: 'Refactor Catalog',
-    definition: 'Fowler patterns.',
-    easyExplanation: '이름 바꾸기.',
+    definition:
+        'Fowler patterns. 5년 이상 경력에서는 \'리팩터링 카탈로그\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '이름 바꾸기. 팀이 커질수록 \'리팩터링 카탈로그\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-refactor-catalog'],
     relatedTermIds: const <String>[],
@@ -3097,8 +3112,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ddd-aggregate',
     term: 'Ddd Aggregate',
-    definition: 'consistency boundary.',
-    easyExplanation: '묶음 루트.',
+    definition:
+        'consistency boundary. 5년 이상 경력에서는 \'Aggregate Root\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '묶음 루트. 팀이 커질수록 \'Aggregate Root\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-ddd-aggregate'],
     relatedTermIds: const <String>[],
@@ -3108,8 +3125,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-hexagonal',
     term: 'Hexagonal',
-    definition: 'ports adapters.',
-    easyExplanation: '플러그 규격.',
+    definition:
+        'ports adapters. 5년 이상 경력에서는 \'Hexagonal Architecture\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '플러그 규격. 팀이 커질수록 \'Hexagonal Architecture\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-hexagonal'],
     relatedTermIds: const <String>[],
@@ -3119,8 +3138,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-cqrs',
     term: 'Cqrs',
-    definition: 'read/write split.',
-    easyExplanation: '읽기 쓰기 분리.',
+    definition:
+        'read/write split. 5년 이상 경력에서는 \'CQRS 개요\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '읽기 쓰기 분리. 팀이 커질수록 \'CQRS 개요\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-cqrs'],
     relatedTermIds: const <String>[],
@@ -3130,8 +3151,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-event-sourcing',
     term: 'Event Sourcing',
-    definition: 'events as truth.',
-    easyExplanation: '일기장.',
+    definition:
+        'events as truth. 5년 이상 경력에서는 \'Event Sourcing\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '일기장. 팀이 커질수록 \'Event Sourcing\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-event-sourcing'],
     relatedTermIds: const <String>[],
@@ -3141,8 +3164,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-microservices',
     term: 'Microservices',
-    definition: 'bounded context.',
-    easyExplanation: '작은 서비스.',
+    definition:
+        'bounded context. 5년 이상 경력에서는 \'MSA 트레이드오프\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '작은 서비스. 팀이 커질수록 \'MSA 트레이드오프\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-microservices'],
     relatedTermIds: const <String>[],
@@ -3152,8 +3177,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-api-gateway',
     term: 'Api Gateway',
-    definition: 'routing, auth.',
-    easyExplanation: '정문.',
+    definition:
+        'routing, auth. 5년 이상 경력에서는 \'API Gateway\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '정문. 팀이 커질수록 \'API Gateway\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-api-gateway'],
     relatedTermIds: const <String>[],
@@ -3163,8 +3190,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-pattern-strategy',
     term: 'Pattern Strategy',
-    definition: 'algorithm family.',
-    easyExplanation: '교체 가능.',
+    definition:
+        'algorithm family. 5년 이상 경력에서는 \'Strategy 패턴\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '교체 가능. 팀이 커질수록 \'Strategy 패턴\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-pattern-strategy'],
     relatedTermIds: const <String>[],
@@ -3174,8 +3203,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-pattern-observer',
     term: 'Pattern Observer',
-    definition: 'pub-sub.',
-    easyExplanation: '구독.',
+    definition:
+        'pub-sub. 5년 이상 경력에서는 \'Observer 패턴\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '구독. 팀이 커질수록 \'Observer 패턴\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-pattern-observer'],
     relatedTermIds: const <String>[],
@@ -3185,8 +3216,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-pattern-factory',
     term: 'Pattern Factory',
-    definition: 'creation encapsulation.',
-    easyExplanation: '생성 위임.',
+    definition:
+        'creation encapsulation. 5년 이상 경력에서는 \'Factory 패턴\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '생성 위임. 팀이 커질수록 \'Factory 패턴\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-pattern-factory'],
     relatedTermIds: const <String>[],
@@ -3196,8 +3229,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-modular-monolith',
     term: 'Modular Monolith',
-    definition: 'modules in one deploy.',
-    easyExplanation: '큰 상자 속 칸.',
+    definition:
+        'modules in one deploy. 5년 이상 경력에서는 \'Modular Monolith\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '큰 상자 속 칸. 팀이 커질수록 \'Modular Monolith\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-modular-monolith'],
     relatedTermIds: const <String>[],
@@ -3207,8 +3242,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-tech-debt',
     term: 'Tech Debt',
-    definition: 'track, pay down.',
-    easyExplanation: '이자.',
+    definition:
+        'track, pay down. 5년 이상 경력에서는 \'기술부채 관리\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation: '이자. 팀이 커질수록 \'기술부채 관리\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-tech-debt'],
     relatedTermIds: const <String>[],
@@ -3218,8 +3254,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-perf-profile',
     term: 'Perf Profile',
-    definition: 'continuous profiling.',
-    easyExplanation: '실환경.',
+    definition:
+        'continuous profiling. 5년 이상 경력에서는 \'프로덕션 프로파일링\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '실환경. 팀이 커질수록 \'프로덕션 프로파일링\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-perf-profile'],
     relatedTermIds: const <String>[],
@@ -3229,8 +3267,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-cache-strategy',
     term: 'Cache Strategy',
-    definition: 'TTL, invalidation.',
-    easyExplanation: '캐시는 어렵다.',
+    definition:
+        'TTL, invalidation. 5년 이상 경력에서는 \'캐시 전략\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '캐시는 어렵다. 팀이 커질수록 \'캐시 전략\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-cache-strategy'],
     relatedTermIds: const <String>[],
@@ -3240,8 +3280,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ha-design',
     term: 'Ha Design',
-    definition: 'redundancy, failover.',
-    easyExplanation: '이중화.',
+    definition:
+        'redundancy, failover. 5년 이상 경력에서는 \'고가용성 설계\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation: '이중화. 팀이 커질수록 \'고가용성 설계\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-ha-design'],
     relatedTermIds: const <String>[],
@@ -3251,8 +3292,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-cap',
     term: 'Cap',
-    definition: 'consistency vs availability.',
-    easyExplanation: '트레이드오프.',
+    definition:
+        'consistency vs availability. 5년 이상 경력에서는 \'CAP·PACELC\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '트레이드오프. 팀이 커질수록 \'CAP·PACELC\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-cap'],
     relatedTermIds: const <String>[],
@@ -3262,8 +3305,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-consensus',
     term: 'Consensus',
-    definition: 'Raft, Paxos idea.',
-    easyExplanation: '다수결.',
+    definition:
+        'Raft, Paxos idea. 5년 이상 경력에서는 \'합의 알고리즘 개요\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '다수결. 팀이 커질수록 \'합의 알고리즘 개요\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-consensus'],
     relatedTermIds: const <String>[],
@@ -3273,8 +3318,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-idempotent-design',
     term: 'Idempotent Design',
-    definition: 'at-least-once + idempotent.',
-    easyExplanation: '중복 메시지.',
+    definition:
+        'at-least-once + idempotent. 5년 이상 경력에서는 \'분산 멱등성\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '중복 메시지. 팀이 커질수록 \'분산 멱등성\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-idempotent-design'],
     relatedTermIds: const <String>[],
@@ -3284,8 +3331,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-saga',
     term: 'Saga',
-    definition: 'long transaction.',
-    easyExplanation: '보상 트랜잭션.',
+    definition:
+        'long transaction. 5년 이상 경력에서는 \'Saga 패턴\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '보상 트랜잭션. 팀이 커질수록 \'Saga 패턴\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-saga'],
     relatedTermIds: const <String>[],
@@ -3295,8 +3344,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-resilience',
     term: 'Resilience',
-    definition: 'fail fast.',
-    easyExplanation: '차단기.',
+    definition:
+        'fail fast. 5년 이상 경력에서는 \'Circuit Breaker\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '차단기. 팀이 커질수록 \'Circuit Breaker\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-resilience'],
     relatedTermIds: const <String>[],
@@ -3306,8 +3357,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-observability',
     term: 'Observability',
-    definition: 'metrics logs traces.',
-    easyExplanation: '원인 추적.',
+    definition:
+        'metrics logs traces. 5년 이상 경력에서는 \'Observability 3 pillars\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '원인 추적. 팀이 커질수록 \'Observability 3 pillars\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-observability'],
     relatedTermIds: const <String>[],
@@ -3317,8 +3370,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-sec-threat',
     term: 'Sec Threat',
-    definition: 'STRIDE.',
-    easyExplanation: '공격 표면.',
+    definition:
+        'STRIDE. 5년 이상 경력에서는 \'Threat Modeling\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '공격 표면. 팀이 커질수록 \'Threat Modeling\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-sec-threat'],
     relatedTermIds: const <String>[],
@@ -3328,8 +3383,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-data-consistency',
     term: 'Data Consistency',
-    definition: 'read your writes.',
-    easyExplanation: '지연 복제.',
+    definition:
+        'read your writes. 5년 이상 경력에서는 \' eventual consistency\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '지연 복제. 팀이 커질수록 \' eventual consistency\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-data-consistency'],
     relatedTermIds: const <String>[],
@@ -3339,8 +3396,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-adr',
     term: 'Adr',
-    definition: 'context decision consequences.',
-    easyExplanation: '왜 이렇게.',
+    definition:
+        'context decision consequences. 5년 이상 경력에서는 \'Architecture Decision Record\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '왜 이렇게. 팀이 커질수록 \'Architecture Decision Record\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-adr'],
     relatedTermIds: const <String>[],
@@ -3350,8 +3409,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-leadership',
     term: 'Leadership',
-    definition: 'vision, unblock.',
-    easyExplanation: '길 안내.',
+    definition:
+        'vision, unblock. 5년 이상 경력에서는 \'기술 리더십\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation: '길 안내. 팀이 커질수록 \'기술 리더십\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-leadership'],
     relatedTermIds: const <String>[],
@@ -3361,8 +3421,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-mentoring',
     term: 'Mentoring',
-    definition: 'grow others.',
-    easyExplanation: '질문으로 이끌기.',
+    definition:
+        'grow others. 5년 이상 경력에서는 \'멘토링·코aching\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '질문으로 이끌기. 팀이 커질수록 \'멘토링·코aching\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-mentoring'],
     relatedTermIds: const <String>[],
@@ -3372,8 +3434,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-governance',
     term: 'Governance',
-    definition: 'standards, linters.',
-    easyExplanation: '규칙 합의.',
+    definition:
+        'standards, linters. 5년 이상 경력에서는 \'코드베이스 거버넌스\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '규칙 합의. 팀이 커질수록 \'코드베이스 거버넌스\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-governance'],
     relatedTermIds: const <String>[],
@@ -3383,8 +3447,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-legacy',
     term: 'Legacy',
-    definition: 'strangler, seam.',
-    easyExplanation: '한 번에 갈아엎지 않기.',
+    definition:
+        'strangler, seam. 5년 이상 경력에서는 \'레거시 점진 개선\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '한 번에 갈아엎지 않기. 팀이 커질수록 \'레거시 점진 개선\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-legacy'],
     relatedTermIds: const <String>[],
@@ -3394,8 +3460,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-system-design-interview',
     term: 'System Design Interview',
-    definition: 'requirements, scale.',
-    easyExplanation: '면접 프레임.',
+    definition:
+        'requirements, scale. 5년 이상 경력에서는 \'시스템 설계 면접\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '면접 프레임. 팀이 커질수록 \'시스템 설계 면접\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-system-design-interview'],
     relatedTermIds: const <String>[],
@@ -3405,8 +3473,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-capacity',
     term: 'Capacity',
-    definition: 'load test forecast.',
-    easyExplanation: '서버 대수.',
+    definition:
+        'load test forecast. 5년 이상 경력에서는 \'용량 계획\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation: '서버 대수. 팀이 커질수록 \'용량 계획\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-capacity'],
     relatedTermIds: const <String>[],
@@ -3416,8 +3485,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-multi-region',
     term: 'Multi Region',
-    definition: 'latency, DR.',
-    easyExplanation: '지역 분산.',
+    definition:
+        'latency, DR. 5년 이상 경력에서는 \'Multi-region 배포\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '지역 분산. 팀이 커질수록 \'Multi-region 배포\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-multi-region'],
     relatedTermIds: const <String>[],
@@ -3427,8 +3498,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-platform',
     term: 'Platform',
-    definition: 'golden path.',
-    easyExplanation: '개발자 경험.',
+    definition:
+        'golden path. 5년 이상 경력에서는 \'Internal Platform\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '개발자 경험. 팀이 커질수록 \'Internal Platform\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-platform'],
     relatedTermIds: const <String>[],
@@ -3438,8 +3511,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-sre-practices',
     term: 'Sre Practices',
-    definition: 'error budget과 toil 감소.',
-    easyExplanation: '신뢰성을 수치로.',
+    definition:
+        'error budget과 toil 감소. 5년 이상 경력에서는 \'SRE·신뢰성 엔지니어링\'이 유지보수 비용·장애 빈도·온보딩 속도에 직접 영향을 준다.',
+    easyExplanation:
+        '신뢰성을 수치로. 팀이 커질수록 \'SRE·신뢰성 엔지니어링\' 없이는 변경이 두려워지고 기술부채가 눈덩이처럼 불어난다.',
     domain: ContentDomain.senior,
     relatedLessonIds: const ['sen-sre-practices'],
     relatedTermIds: const <String>[],
@@ -3449,8 +3524,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-intro',
     term: 'Ai Intro',
-    definition: 'supervised vs unsupervised.',
-    easyExplanation: '데이터로 패턴 학습.',
+    definition:
+        'supervised vs unsupervised. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '데이터로 패턴 학습. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-intro'],
     relatedTermIds: const <String>[],
@@ -3460,8 +3537,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-gen-ai',
     term: 'Gen Ai',
-    definition: 'LLM text/image.',
-    easyExplanation: '새 콘텐츠 생성.',
+    definition:
+        'LLM text/image. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '새 콘텐츠 생성. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-gen-ai'],
     relatedTermIds: const <String>[],
@@ -3471,8 +3550,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-llm-basics',
     term: 'Llm Basics',
-    definition: 'transformer, context.',
-    easyExplanation: '다음 단어 예측.',
+    definition:
+        'transformer, context. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '다음 단어 예측. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-llm-basics'],
     relatedTermIds: const <String>[],
@@ -3482,8 +3563,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-prompt-clear',
     term: 'Prompt Clear',
-    definition: 'role, task, format.',
-    easyExplanation: '요청서 작성.',
+    definition:
+        'role, task, format. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '요청서 작성. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-prompt-clear'],
     relatedTermIds: const <String>[],
@@ -3493,8 +3576,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-prompt-chain',
     term: 'Prompt Chain',
-    definition: 'multi-step.',
-    easyExplanation: '분해해서 질문.',
+    definition:
+        'multi-step. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '분해해서 질문. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-prompt-chain'],
     relatedTermIds: const <String>[],
@@ -3504,8 +3589,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-code-gen',
     term: 'Ai Code Gen',
-    definition: 'spec first, review always.',
-    easyExplanation: '초안 생성.',
+    definition:
+        'spec first, review always. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '초안 생성. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-code-gen'],
     relatedTermIds: const <String>[],
@@ -3515,8 +3601,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-cursor-workflow',
     term: 'Cursor Workflow',
-    definition: 'chat vs agent.',
-    easyExplanation: 'IDE AI.',
+    definition:
+        'chat vs agent. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        'IDE AI. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-cursor-workflow'],
     relatedTermIds: const <String>[],
@@ -3526,8 +3614,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-copilot-review',
     term: 'Copilot Review',
-    definition: 'accept partially.',
-    easyExplanation: '제안 검수.',
+    definition:
+        'accept partially. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '제안 검수. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-copilot-review'],
     relatedTermIds: const <String>[],
@@ -3537,8 +3626,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-review',
     term: 'Ai Review',
-    definition: 'automated first pass.',
-    easyExplanation: '보조 리뷰어.',
+    definition:
+        'automated first pass. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '보조 리뷰어. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-review'],
     relatedTermIds: const <String>[],
@@ -3548,8 +3639,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-tests',
     term: 'Ai Tests',
-    definition: 'edge cases suggest.',
-    easyExplanation: '테스트 초안.',
+    definition:
+        'edge cases suggest. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '테스트 초안. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-tests'],
     relatedTermIds: const <String>[],
@@ -3559,8 +3652,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-debug',
     term: 'Ai Debug',
-    definition: 'paste stack trace.',
-    easyExplanation: '로그 요약.',
+    definition:
+        'paste stack trace. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '로그 요약. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-debug'],
     relatedTermIds: const <String>[],
@@ -3570,8 +3664,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-perf',
     term: 'Ai Perf',
-    definition: 'profile first tell AI.',
-    easyExplanation: '측정 후 질문.',
+    definition:
+        'profile first tell AI. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '측정 후 질문. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-perf'],
     relatedTermIds: const <String>[],
@@ -3581,8 +3677,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-embeddings',
     term: 'Embeddings',
-    definition: 'vector representation.',
-    easyExplanation: '의미 좌표.',
+    definition:
+        'vector representation. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '의미 좌표. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-embeddings'],
     relatedTermIds: const <String>[],
@@ -3592,8 +3689,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-rag-basic',
     term: 'Rag Basic',
-    definition: 'retrieve augment generate.',
-    easyExplanation: '자료 찾아 답하기.',
+    definition:
+        'retrieve augment generate. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '자료 찾아 답하기. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-rag-basic'],
     relatedTermIds: const <String>[],
@@ -3603,8 +3702,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-vector-db',
     term: 'Vector Db',
-    definition: 'pinecone, pgvector.',
-    easyExplanation: '유사도 검색.',
+    definition:
+        'pinecone, pgvector. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '유사도 검색. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-vector-db'],
     relatedTermIds: const <String>[],
@@ -3614,8 +3715,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-chunking',
     term: 'Chunking',
-    definition: 'size overlap.',
-    easyExplanation: '조각 내기.',
+    definition:
+        'size overlap. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '조각 내기. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-chunking'],
     relatedTermIds: const <String>[],
@@ -3625,8 +3727,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-api-openai',
     term: 'Api Openai',
-    definition: 'chat completions.',
-    easyExplanation: 'HTTP JSON.',
+    definition:
+        'chat completions. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        'HTTP JSON. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-api-openai'],
     relatedTermIds: const <String>[],
@@ -3636,8 +3740,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-api-stream',
     term: 'Api Stream',
-    definition: 'SSE stream.',
-    easyExplanation: '토큰 스트림.',
+    definition:
+        'SSE stream. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '토큰 스트림. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-api-stream'],
     relatedTermIds: const <String>[],
@@ -3647,8 +3753,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-structured-output',
     term: 'Structured Output',
-    definition: 'json schema mode.',
-    easyExplanation: '파싱 안정.',
+    definition:
+        'json schema mode. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '파싱 안정. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-structured-output'],
     relatedTermIds: const <String>[],
@@ -3658,8 +3765,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-agents',
     term: 'Agents',
-    definition: 'plan act observe.',
-    easyExplanation: '도구 사용 루프.',
+    definition:
+        'plan act observe. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '도구 사용 루프. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-agents'],
     relatedTermIds: const <String>[],
@@ -3669,8 +3778,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-mcp',
     term: 'Mcp',
-    definition: 'Model Context Protocol.',
-    easyExplanation: '표준 플러그.',
+    definition:
+        'Model Context Protocol. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '표준 플러그. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-mcp'],
     relatedTermIds: const <String>[],
@@ -3680,8 +3791,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-local-llm',
     term: 'Local Llm',
-    definition: 'ollama, llama.cpp.',
-    easyExplanation: '오프라인.',
+    definition:
+        'ollama, llama.cpp. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '오프라인. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-local-llm'],
     relatedTermIds: const <String>[],
@@ -3691,8 +3803,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-fine-tune',
     term: 'Fine Tune',
-    definition: 'when RAG not enough.',
-    easyExplanation: '도메인 적응.',
+    definition:
+        'when RAG not enough. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '도메인 적응. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-fine-tune'],
     relatedTermIds: const <String>[],
@@ -3702,8 +3816,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-eval-llm',
     term: 'Eval Llm',
-    definition: 'golden set, rubric.',
-    easyExplanation: '회귀 테스트.',
+    definition:
+        'golden set, rubric. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '회귀 테스트. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-eval-llm'],
     relatedTermIds: const <String>[],
@@ -3713,8 +3829,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-sec-prompt',
     term: 'Ai Sec Prompt',
-    definition: 'untrusted input.',
-    easyExplanation: '명령 덮어쓰기.',
+    definition:
+        'untrusted input. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '명령 덮어쓰기. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-sec-prompt'],
     relatedTermIds: const <String>[],
@@ -3724,8 +3842,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-sec-data',
     term: 'Ai Sec Data',
-    definition: 'PII in prompt.',
-    easyExplanation: '로그 마스킹.',
+    definition:
+        'PII in prompt. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '로그 마스킹. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-sec-data'],
     relatedTermIds: const <String>[],
@@ -3735,8 +3855,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-ethics',
     term: 'Ai Ethics',
-    definition: 'bias, fairness.',
-    easyExplanation: '편향.',
+    definition:
+        'bias, fairness. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '편향. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-ethics'],
     relatedTermIds: const <String>[],
@@ -3746,8 +3867,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-copyright',
     term: 'Ai Copyright',
-    definition: 'training data.',
-    easyExplanation: '출처 표기.',
+    definition:
+        'training data. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '출처 표기. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-copyright'],
     relatedTermIds: const <String>[],
@@ -3757,8 +3879,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-cost',
     term: 'Ai Cost',
-    definition: 'cache, smaller model.',
-    easyExplanation: '비용 계량.',
+    definition:
+        'cache, smaller model. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '비용 계량. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-cost'],
     relatedTermIds: const <String>[],
@@ -3768,8 +3891,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-ops',
     term: 'Ai Ops',
-    definition: 'versioning prompts.',
-    easyExplanation: '프롬프트 레지stry.',
+    definition:
+        'versioning prompts. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '프롬프트 레지stry. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-ops'],
     relatedTermIds: const <String>[],
@@ -3779,8 +3904,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-multimodal',
     term: 'Multimodal',
-    definition: 'vision audio.',
-    easyExplanation: '이미지 입력.',
+    definition:
+        'vision audio. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '이미지 입력. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-multimodal'],
     relatedTermIds: const <String>[],
@@ -3790,8 +3917,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-tool-use',
     term: 'Tool Use',
-    definition: 'schema tools.',
-    easyExplanation: 'API 호출.',
+    definition:
+        'schema tools. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        'API 호출. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-tool-use'],
     relatedTermIds: const <String>[],
@@ -3801,8 +3930,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-guardrails',
     term: 'Guardrails',
-    definition: 'regex, classifier.',
-    easyExplanation: '금지 주제.',
+    definition:
+        'regex, classifier. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '금지 주제. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-guardrails'],
     relatedTermIds: const <String>[],
@@ -3812,8 +3942,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-product',
     term: 'Ai Product',
-    definition: 'user value first.',
-    easyExplanation: 'AI 필요한가.',
+    definition:
+        'user value first. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        'AI 필요한가. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-product'],
     relatedTermIds: const <String>[],
@@ -3823,8 +3955,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-team',
     term: 'Ai Team',
-    definition: 'verify, orchestrate.',
-    easyExplanation: '판단력.',
+    definition:
+        'verify, orchestrate. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '판단력. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-team'],
     relatedTermIds: const <String>[],
@@ -3834,8 +3967,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-code-embed',
     term: 'Code Embed',
-    definition: 'semantic code search.',
-    easyExplanation: '코드베이스 QA.',
+    definition:
+        'semantic code search. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '코드베이스 QA. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-code-embed'],
     relatedTermIds: const <String>[],
@@ -3845,8 +3980,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-pair-ai',
     term: 'Pair Ai',
-    definition: 'driver navigator with AI.',
-    easyExplanation: '역할 분담.',
+    definition:
+        'driver navigator with AI. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '역할 분담. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-pair-ai'],
     relatedTermIds: const <String>[],
@@ -3856,8 +3992,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-reg-compliance',
     term: 'Reg Compliance',
-    definition: 'GDPR, AI Act awareness.',
-    easyExplanation: '지역 규정.',
+    definition:
+        'GDPR, AI Act awareness. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '지역 규정. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-reg-compliance'],
     relatedTermIds: const <String>[],
@@ -3867,8 +4004,10 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-ai-monitoring',
     term: 'Ai Monitoring',
-    definition: 'latency, error rate.',
-    easyExplanation: '품질 drift.',
+    definition:
+        'latency, error rate. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation:
+        '품질 drift. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-ai-monitoring'],
     relatedTermIds: const <String>[],
@@ -3878,8 +4017,9 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-context-window',
     term: 'Context Window',
-    definition: 'summarize history.',
-    easyExplanation: '토큰 한도.',
+    definition:
+        'summarize history. AI 기능은 반드시 실행·테스트·보안·라이선스 검토가 필요하다. 확인하지 않은 최신 모델·API는 임의로 사실처럼 설명하지 않는다.',
+    easyExplanation: '토큰 한도. AI가 생성한 코드·설명은 그대로 신뢰하지 말고, 공식 문서·테스트·가드레일로 검증한다.',
     domain: ContentDomain.ai,
     relatedLessonIds: const ['ai-context-window'],
     relatedTermIds: const <String>[],

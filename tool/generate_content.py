@@ -8,6 +8,14 @@ ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "lib" / "data"
 REVIEWED = "2026-07-21"
 
+from deepen_content import (  # noqa: E402
+    deepen_ai,
+    deepen_senior,
+    deepen_tools,
+    diversify_objectives,
+    enrich_code,
+)
+
 
 def e(s: str) -> str:
     return (
@@ -73,11 +81,19 @@ def emit_code2(c: dict) -> str:
     title = f"'{e(c['title'])}'" if c.get("title") else "null"
     expl = f"'{e(c['expl'])}'" if c.get("expl") else "null"
     ver = f"'{e(c['ver'])}'" if c.get("ver") else "null"
+    ex_type = c.get("ex_type", "runnable")
+    run_m = f"'{e(c['run_method'])}'" if c.get("run_method") else "null"
+    verified = f"'{e(c['verified_at'])}'" if c.get("verified_at") else "null"
+    ver_status = c.get("ver_status", "needsReview")
+    lesson_id = f"'{e(c['lesson_id'])}'" if c.get("lesson_id") else "null"
     return (
         f"CodeExample(id: '{e(c['id'])}', language: '{e(c['lang'])}', "
         f"code: '{e(c['code'])}', expectedOutput: '{e(c['out'])}', "
         f"filename: {fn}, title: {title}, explanation: {expl}, "
-        f"versionHint: {ver}, isBadExample: {str(c.get('bad', False)).lower()})"
+        f"versionHint: {ver}, isBadExample: {str(c.get('bad', False)).lower()}, "
+        f"exampleType: CodeExampleType.{ex_type}, runMethod: {run_m}, "
+        f"verifiedAt: {verified}, verificationStatus: VerificationStatus.{ver_status}, "
+        f"relatedLessonId: {lesson_id})"
     )
 
 
@@ -117,8 +133,8 @@ def emit_lesson(L: dict) -> str:
     relatedTermIds: {slist(L.get('terms', []))},
     relatedToolIds: {slist(L.get('tools', []))},
     sources: const [SourceRef(name: '{e(name)}', url: '{e(url)}', version: {ver_s})],
-    reviewedAt: '{REVIEWED}',
-    reviewStatus: ReviewStatus.verified,
+    reviewedAt: '{L.get("reviewed_at", REVIEWED)}',
+    reviewStatus: ReviewStatus.{L.get("review_status", "verified")},
     tags: {slist(L['tags'])},
     quizIds: {slist(L.get('qz', []))},
   )"""
@@ -367,7 +383,9 @@ def fundamentals() -> list[dict]:
             section=title, title=title, diff=diff, career=career, imp=imp, mins=18,
             src=src, obj=[f"{title}의 핵심 개념 설명", "실무에서 어디에 쓰이는지 연결", "관련 오류를 디버깅할 단서 확보"],
             sum=summary, easy=easy, theory=theory, int=internals,
-            codes=[code(cid, lang, ccode, cout, title="핵심 예제", ver="Python 3.12+" if lang=="python" else None)],
+            codes=[enrich_code(code(cid, lang, ccode, cout, title="핵심 예제", ver="Python 3.12+" if lang=="python" else None), id_)],
+            bads=[enrich_code(code(f"{id_}-bad", lang, _bad_code(lang, ccode), "(실행 비권장)", title="피해야 할 패턴", bad=True), id_)],
+            goods=[enrich_code(code(f"{id_}-good", lang, ccode, cout, title="개선된 형태"), id_)],
             prac=[f"{title}을 실무 장애/설계 대화에 적용", "팀 문서에 개념을 한 문단으로 정리"],
             mist=["용어만 외우고 내부 동작을 건너뜀", "측정 없이 성급히 최적화/일반화"],
             dbg=["작은 재현 코드로 가설 검증", "로그에 입력·상태·시간 남기기"],
@@ -383,30 +401,7 @@ def fundamentals() -> list[dict]:
 
 def expand_lang_lessons(prefix, domain, course, src, lang, items):
     """items: list of (id_suffix, title, chapter, summary, easy, theory, internals, code, out, diff, career, imp)"""
-    out = []
-    for it in items:
-        (suf, title, chapter, summary, easy, theory, internals, ccode, cout,
-         diff, career, imp) = it
-        id_ = f"{prefix}-{suf}"
-        out.append(L(
-            id=id_, domain=domain, course=course, chapter=chapter, section=title,
-            title=title, diff=diff, career=career, imp=imp, mins=22, src=src,
-            obj=[f"{title} 사용법 숙지", "실무 패턴과 안티패턴 구분", "테스트 가능한 예제 작성"],
-            sum=summary, easy=easy, theory=theory, int=internals,
-            codes=[code(f"{id_}-c1", lang, ccode, cout, title="실행 예제", ver="3.12+" if lang=="python" else "Dart 3.12")],
-            bads=[code(f"{id_}-bad", lang, ccode.split("\n")[0] + "\n# 나쁜 예: 검증/구조 없음\npass" if lang=="python" else "// 나쁜 예\nvoid bad() {}", "(실행 비권장)", title="피해야 할 패턴", bad=True)],
-            goods=[code(f"{id_}-good", lang, ccode, cout, title="개선된 형태")],
-            prac=[f"{title}을 작은 모듈에 적용", "코드리뷰 체크리스트에 항목 추가"],
-            mist=["예제만 복사하고 예외 경로 미작성", "버전/패키지 전제 무시"],
-            dbg=["공식 문서 예제와 diff", "최소 재현 후 확장"],
-            perf=["불필요 복사/할당 점검", "핫루프에서 고급 추상화 비용 측정"],
-            sec=["입력 검증", "비밀키 하드코딩 금지"],
-            iv=[f"{title}의 함정은?", "대안 API와 트레이드오프는?"],
-            tags=[course, chapter, suf],
-            qz=[f"q-{id_}"],
-            terms=[f"term-{suf}"],
-        ))
-    return out
+    return expand_lang_lessons_fixed(prefix, domain, course, src, lang, items)
 
 
 def python_lessons():
@@ -608,7 +603,7 @@ def _bad_code(lang: str, good: str) -> str:
     return "// 나쁜 예\nvoid bad() {}"
 
 
-def expand_lang_lessons_fixed(prefix, domain, course, src, lang, items, extra=None):
+def expand_lang_lessons_fixed(prefix, domain, course, src, lang, items, extra=None, deepen=None):
     out = []
     for it in items:
         (suf, title, chapter, summary, easy, theory, internals, ccode, cout,
@@ -620,9 +615,9 @@ def expand_lang_lessons_fixed(prefix, domain, course, src, lang, items, extra=No
             title=title, diff=diff, career=career, imp=imp, mins=22, src=src,
             obj=[f"{title} 사용법 숙지", "실무 패턴과 안티패턴 구분", "테스트 가능한 예제 작성"],
             sum=summary, easy=easy, theory=theory, int=internals,
-            codes=[code(f"{id_}-c1", lang, ccode, cout, title="실행 예제", ver=ver)],
-            bads=[code(f"{id_}-bad", lang, _bad_code(lang, ccode), "(실행 비권장)", title="피해야 할 패턴", bad=True)],
-            goods=[code(f"{id_}-good", lang, ccode, cout, title="개선된 형태")],
+            codes=[enrich_code(code(f"{id_}-c1", lang, ccode, cout, title="실행 예제", ver=ver), id_)],
+            bads=[enrich_code(code(f"{id_}-bad", lang, _bad_code(lang, ccode), "(실행 비권장)", title="피해야 할 패턴", bad=True), id_)],
+            goods=[enrich_code(code(f"{id_}-good", lang, ccode, cout, title="개선된 형태"), id_)],
             prac=[f"{title}을 작은 모듈에 적용", "코드리뷰 체크리스트에 항목 추가"],
             mist=["예제만 복사하고 예외 경로 미작성", "버전/패키지 전제 무시"],
             dbg=["공식 문서 예제와 diff", "최소 재현 후 확장"],
@@ -632,9 +627,13 @@ def expand_lang_lessons_fixed(prefix, domain, course, src, lang, items, extra=No
             tags=[course, chapter, suf],
             qz=[f"q-{id_}"],
             terms=[f"term-{suf}"],
+            _lang=lang,
         )
         if extra:
             kw.update(extra(id_, suf, title))
+        kw = diversify_objectives(kw)
+        if deepen:
+            kw = deepen(kw)
         out.append(L(**kw))
     return out
 
@@ -651,9 +650,9 @@ def tool_lessons(sub: str, course: str, src: str, count: int, lang: str, topics:
             title=title, diff=diff, career=career, imp=imp, mins=20, src=src,
             obj=[f"{title} 실습", "IDE/도구 워크플로 이해", "팀 표준과 맞추기"],
             sum=summary, easy=easy, theory=theory, int=internals,
-            codes=[code(f"{id_}-c1", lang, ccode, cout, title="실습", ver=None)],
-            bads=[code(f"{id_}-bad", lang, _bad_code(lang, ccode), "비권장", title="피할 패턴", bad=True)],
-            goods=[code(f"{id_}-good", lang, ccode, cout, title="권장")],
+            codes=[enrich_code(code(f"{id_}-c1", lang, ccode, cout, title="실습", ver=None), id_)],
+            bads=[enrich_code(code(f"{id_}-bad", lang, _bad_code(lang, ccode), "비권장", title="피할 패턴", bad=True), id_)],
+            goods=[enrich_code(code(f"{id_}-good", lang, ccode, cout, title="권장"), id_)],
             prac=[f"{title}을 일일 개발 루틴에 포함", "동료와 설정 공유"],
             mist=["기본값만 사용하고 단축키 미학습", "확장 과다 설치로 성능 저하"],
             dbg=["Output/Problems 패널 확인", "설정 JSON diff"],
@@ -663,18 +662,21 @@ def tool_lessons(sub: str, course: str, src: str, count: int, lang: str, topics:
             tags=[course, sub, suf],
             qz=[f"q-{id_}"],
             terms=[f"term-tool-{sub}-{suf}"],
+            _lang=lang,
         )
+        kw = deepen_tools(kw)
         out.append(L(**kw))
     return out
 
 
-def domain_lessons(prefix, domain, course, src, lang, items):
-    return expand_lang_lessons_fixed(prefix, domain, course, src, lang, items)
+def domain_lessons(prefix, domain, course, src, lang, items, deepen=None):
+    return expand_lang_lessons_fixed(prefix, domain, course, src, lang, items, deepen=deepen)
 
 
 def compare_python_dart_lesson():
+    lid = "compare-python-dart"
     return L(
-        id="compare-python-dart", domain="dart", course="Dart·Flutter 비교", chapter="언어 비교",
+        id=lid, domain="dart", course="Dart·Flutter 비교", chapter="언어 비교",
         section="Python vs Dart", title="Python과 Dart 비교", diff="intermediate", career="mid",
         imp="high", mins=25, src="dart",
         obj=["두 언어의 타입·실행 모델 차이 이해", "프로젝트 선택 기준 세우기", "문법 대응표 암기"],
@@ -683,8 +685,8 @@ def compare_python_dart_lesson():
         theory="Python: GIL·동적 타이핑·CPython. Dart: sound null safety·isolate·컴파일 타깃 다양.",
         int="Flutter 앱은 Dart VM/AOT, 스크립트 자동화는 Python이 흔하다.",
         codes=[
-            code("compare-py", "python", "items = [1, 2, 3]\nprint([x * 2 for x in items])", "[2, 4, 6]", title="Python 리스트 컴프리헨션"),
-            code("compare-dart", "dart", "void main() {\n  final items = [1, 2, 3];\n  print(items.map((x) => x * 2).toList());\n}", "[2, 4, 6]", title="Dart map"),
+            enrich_code(code("compare-py", "python", "items = [1, 2, 3]\nprint([x * 2 for x in items])", "[2, 4, 6]", title="Python 리스트 컴프리헨션"), lid),
+            enrich_code(code("compare-dart", "dart", "void main() {\n  final items = [1, 2, 3];\n  print(items.map((x) => x * 2).toList());\n}", "[2, 4, 6]", title="Dart map"), lid),
         ],
         bads=[], goods=[],
         prac=["같은 API 클라이언트를 두 언어로 작성해 비교", "팀 기술 스택 결정 회의 자료 작성"],
@@ -1333,7 +1335,7 @@ def senior_lessons():
         ("sre-practices", "SRE·신뢰성 엔지니어링", "운영", "error budget과 toil 감소.", "신뢰성을 수치로.", "SLI/SLO/SLA 연결.", "자동화 우선.",
          "print('error budget 99.9%')", "SRE", "senior", "senior", "mustKnow"),
     ]
-    return domain_lessons("sen", "senior", "5년 이상", "owasp", "python", topics)
+    return domain_lessons("sen", "senior", "5년 이상", "owasp", "python", topics, deepen=deepen_senior)
 
 
 def ai_lessons():
@@ -1419,7 +1421,7 @@ def ai_lessons():
         ("context-window", "컨텍스트 관리", "프롬프트", "summarize history.", "토큰 한도.", "priority messages.", "RAG over dump.",
          "print('truncate old turns')", "context", "practical", "mid", "high"),
     ]
-    return domain_lessons("ai", "ai", "AI 시대", "ai", "python", topics)
+    return domain_lessons("ai", "ai", "AI 시대", "ai", "python", topics, deepen=deepen_ai)
 
 
 def projects_lessons():
@@ -1499,40 +1501,51 @@ def emit_quiz(q: dict) -> str:
 
 def generate_quizzes(lessons: list) -> list:
     quizzes = []
-    distractors_pool = [
-        "개념을 반대로 이해함",
-        "관련 없는 도구를 선택함",
-        "부분적으로만 맞는 설명",
-        "구버전/폐기된 방식",
-        "측정 없이 추측",
-        "보안을 간과한 선택",
-        "문맥을 무시한 정답",
-    ]
+    templates = {
+        "concept": "「{title}」에서 가장 중요한 개념은?",
+        "codeResult": "다음 코드의 출력은? `{code}`",
+        "findBug": "「{title}」 맥락에서 가장 위험한 실수는?",
+        "improve": "「{title}」을 개선할 때 우선해야 할 것은?",
+        "debug": "「{title}」 관련 버그를 추적할 때 먼저 확인할 것은?",
+        "design": "「{title}」 설계에서 올바른 선택은?",
+        "performance": "「{title}」 성능 문제의 흔한 원인은?",
+        "security": "「{title}」 보안 관점에서 필수인 것은?",
+        "aiVerify": "AI가 생성한 「{title}」 관련 코드를 배포 전에 해야 할 일은?",
+        "situation": "실무에서 「{title}」 문제가 발생했다. 가장 적절한 대응은?",
+    }
     for i, les in enumerate(lessons):
         qid = f"q-{les['id']}"
-        correct_idx = i % 4
+        correct_idx = i % 4  # even distribution across 0-3
         title = les["title"]
         summary = les["sum"]
         qtype = QUIZ_TYPES[i % len(QUIZ_TYPES)]
-        question = f"「{title}」 레슨에서 설명하는 핵심은?"
-        correct = summary[:80] if len(summary) > 20 else summary
-        wrongs_text = []
-        for j in range(4):
-            if j == correct_idx:
-                continue
-            wrongs_text.append(distractors_pool[(i + j) % len(distractors_pool)] + f" ({title}와 무관)")
+        code_line = les.get("codes", [{}])[0].get("code", "print()") if les.get("codes") else "print()"
+        code_snip = code_line.split("\n")[0][:60]
+        question = templates.get(qtype, templates["concept"]).format(
+            title=title, code=code_snip
+        )
+        correct = summary[:100] if len(summary) > 30 else summary
+        distractors = [
+            les["mist"][0] if les.get("mist") else "흔한 실수 패턴",
+            les["dbg"][0] if les.get("dbg") else "디버깅 없이 추측",
+            "공식 문서와 반대되는 선택",
+            "보안·검증을 생략한 선택",
+        ]
         choices = ["", "", "", ""]
         choices[correct_idx] = correct
         wi = 0
         for j in range(4):
             if j != correct_idx:
-                choices[j] = f"{title}와 관련 없는 설명 {wi + 1}: " + distractors_pool[(i + wi) % len(distractors_pool)]
+                choices[j] = distractors[wi % len(distractors)]
                 wi += 1
-        wrong_reasons = [f"선택지 {j + 1}은 {wrongs_text[k]}" for k, j in enumerate([x for x in range(4) if x != correct_idx])]
+        wrong_reasons = [
+            f"선택지 {j + 1}은 레슨에서 경고한 함정과 일치합니다."
+            for j in range(4) if j != correct_idx
+        ]
         quizzes.append({
             "id": qid, "domain": les["domain"], "diff": les["diff"], "career": les["career"],
             "type": qtype, "question": question, "choices": choices, "correct": correct_idx,
-            "expl": f"정답은 레슨 요약과 일치합니다. {summary[:120]}",
+            "expl": f"정답은 「{title}」 레슨의 핵심 요약과 일치합니다. {summary[:150]}",
             "wrongs": wrong_reasons[:3], "lessons": [les["id"]], "terms": les.get("terms", [])[:1],
             "tags": les.get("tags", [])[:2],
         })
