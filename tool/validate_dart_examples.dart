@@ -30,8 +30,7 @@ Future<void> main() async {
         continue;
       }
 
-      if (c.code.contains("package:flutter") ||
-          c.code.contains('runApp(')) {
+      if (c.code.contains("package:flutter") || c.code.contains('runApp(')) {
         warnings.add('${c.id}: Flutter widget - static only');
         continue;
       }
@@ -54,11 +53,10 @@ Future<void> main() async {
       }
 
       ran++;
-      final run = await Process.run(
-        'dart',
-        ['run', file.path],
-        runInShell: true,
-      );
+      final run = await Process.run('dart', [
+        'run',
+        file.path,
+      ], runInShell: true);
       await dir.delete(recursive: true);
 
       if (run.exitCode != 0) {

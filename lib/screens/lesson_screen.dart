@@ -4,12 +4,14 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../providers/app_state.dart';
+import '../models/lesson.dart';
 import '../services/content_repository.dart';
 import '../theme/app_theme.dart';
 import '../theme/responsive.dart';
 import '../widgets/code_block.dart';
 import '../widgets/difficulty_badge.dart';
 import '../widgets/section_card.dart';
+import '../widgets/structured_lesson_text.dart';
 
 class LessonScreen extends StatelessWidget {
   const LessonScreen({super.key, required this.lessonId});
@@ -33,6 +35,7 @@ class LessonScreen extends StatelessWidget {
     final complete = appState.isLessonComplete(lesson.id);
     final bookmarked = appState.isBookmarked(lesson.id);
     final isMobile = Breakpoints.isMobile(context);
+    final adjacent = _adjacentLessons(lesson);
 
     return PageScroll(
       child: Column(
@@ -132,26 +135,29 @@ class LessonScreen extends StatelessWidget {
           SectionCard(
             title: '핵심 개념',
             icon: Icons.lightbulb_outline,
-            child: Text(lesson.summary),
+            child: LessonHighlightBox(
+              title: '한 줄 요약',
+              child: Text(lesson.summary),
+            ),
           ),
           const SizedBox(height: 16),
           SectionCard(
             title: '쉬운 설명',
             icon: Icons.chat_bubble_outline,
-            child: Text(lesson.easyExplanation),
+            child: StructuredLessonText(lesson.easyExplanation),
           ),
           const SizedBox(height: 16),
           SectionCard(
             title: '이론',
             icon: Icons.menu_book,
-            child: Text(lesson.theory),
+            child: StructuredLessonText(lesson.theory),
           ),
           if (lesson.internals.isNotEmpty) ...[
             const SizedBox(height: 16),
             SectionCard(
               title: '내부 동작',
               icon: Icons.settings_suggest_outlined,
-              child: Text(lesson.internals),
+              child: StructuredLessonText(lesson.internals),
             ),
           ],
           if (lesson.codeExamples.isNotEmpty) ...[
@@ -219,12 +225,6 @@ class LessonScreen extends StatelessWidget {
             _BulletSection('성능 노트', lesson.performanceNotes, Icons.speed),
           if (lesson.securityNotes.isNotEmpty)
             _BulletSection('보안 노트', lesson.securityNotes, Icons.security),
-          if (lesson.interviewQuestions.isNotEmpty)
-            _BulletSection(
-              '면접 질문',
-              lesson.interviewQuestions,
-              Icons.record_voice_over_outlined,
-            ),
           if (lesson.sources.isNotEmpty) ...[
             const SizedBox(height: 16),
             SectionCard(
@@ -243,8 +243,83 @@ class LessonScreen extends StatelessWidget {
               ),
             ),
           ],
+          if (lesson.interviewQuestions.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: '스스로 확인할 질문',
+              icon: Icons.quiz_outlined,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: lesson.interviewQuestions
+                    .map(
+                      (q) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.help_outline,
+                              size: 18,
+                              color: AppColors.purple,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text(q)),
+                          ],
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ],
+          if (adjacent.$1 != null || adjacent.$2 != null) ...[
+            const SizedBox(height: 24),
+            _LessonNavigation(previous: adjacent.$1, next: adjacent.$2),
+          ],
         ],
       ),
+    );
+  }
+
+  (Lesson?, Lesson?) _adjacentLessons(Lesson lesson) {
+    final repo = ContentRepository.instance;
+    final domainLessons = repo.lessonsByDomain(lesson.domain);
+    final idx = domainLessons.indexWhere((l) => l.id == lesson.id);
+    if (idx < 0) return (null, null);
+    final prev = idx > 0 ? domainLessons[idx - 1] : null;
+    final next = idx < domainLessons.length - 1 ? domainLessons[idx + 1] : null;
+    return (prev, next);
+  }
+}
+
+class _LessonNavigation extends StatelessWidget {
+  const _LessonNavigation({this.previous, this.next});
+
+  final Lesson? previous;
+  final Lesson? next;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        if (previous != null)
+          OutlinedButton.icon(
+            onPressed: () => context.go('/lesson/${previous!.id}'),
+            icon: const Icon(Icons.arrow_back),
+            label: Text(
+              '이전: ${previous!.title}',
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        if (next != null)
+          FilledButton.icon(
+            onPressed: () => context.go('/lesson/${next!.id}'),
+            icon: const Icon(Icons.arrow_forward),
+            label: Text('다음: ${next!.title}', overflow: TextOverflow.ellipsis),
+          ),
+      ],
     );
   }
 }

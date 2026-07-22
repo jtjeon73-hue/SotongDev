@@ -10,6 +10,7 @@ REVIEWED = "2026-07-21"
 
 from deepen_content import (  # noqa: E402
     deepen_ai,
+    deepen_core,
     deepen_senior,
     deepen_tools,
     diversify_objectives,
@@ -396,6 +397,7 @@ def fundamentals() -> list[dict]:
             terms=[id_.replace("fund-", "term-")],
             qz=[f"q-{id_}"],
         ))
+        out[-1] = deepen_core(out[-1])
     return out
 
 
@@ -588,7 +590,9 @@ def python_lessons():
          "중첩 컴프리헨션 한계.", "큰 결과는 제너레이터식.",
          "print([x*x for x in range(4) if x%2==0])", "[0, 4]", "basic", "junior", "high"),
     ]
-    return expand_lang_lessons("py", "python", "Python 전문과정", "python", "python", items)
+    return expand_lang_lessons_fixed(
+        "py", "python", "Python 전문과정", "python", "python", items, deepen=deepen_core
+    )
 
 
 
@@ -798,8 +802,10 @@ def dart_lessons():
          "나중에 반드시 채움.", "runtime error if read before init.", "not for every field.",
          "late final String name = 'dart';\nvoid main() { print(name); }", "dart", "intermediate", "mid", "medium"),
     ]
-    lessons = domain_lessons("dart", "dart", "Dart 전문과정", "dart", "dart", items)
-    lessons.append(compare_python_dart_lesson())
+    lessons = domain_lessons(
+        "dart", "dart", "Dart 전문과정", "dart", "dart", items, deepen=deepen_core
+    )
+    lessons.append(deepen_core(compare_python_dart_lesson()))
     return lessons
 
 
@@ -914,7 +920,9 @@ def flutter_lessons():
          "시스템 연동.", "ColorScheme.fromSeed.", "persistent preference.",
          "void main() { print('ThemeMode.dark'); }", "ThemeMode.dark", "basic", "junior", "high"),
     ]
-    return domain_lessons("fl", "flutter", "Flutter 전문과정", "flutter", "dart", items)
+    return domain_lessons(
+        "fl", "flutter", "Flutter 전문과정", "flutter", "dart", items, deepen=deepen_core
+    )
 
 
 # --- Tools topic banks (abbreviated tuples) ---

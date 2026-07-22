@@ -331,3 +331,76 @@ def diversify_objectives(kw: dict) -> dict:
             f"{title} 관련 오류 디버깅",
         ]
     return kw
+
+
+from core_lesson_depth import CORE_DEPTH, PHASE1_DOMAINS  # noqa: E402
+
+
+def _apply_code_expl(codes: list[dict], expl: str, lid: str) -> list[dict]:
+    out = []
+    for i, c in enumerate(codes):
+        c = dict(c)
+        if i == 0 and expl:
+            c["expl"] = expl
+        out.append(enrich_code(c, lid))
+    return out
+
+
+def deepen_core(kw: dict) -> dict:
+    """Apply textbook-depth content to phase-1 core lessons."""
+    lid = kw.get("id", "")
+    domain = kw.get("domain", "")
+    if domain not in PHASE1_DOMAINS:
+        return kw
+    depth = CORE_DEPTH.get(lid)
+    if not depth:
+        return kw
+
+    kw = dict(kw)
+    if depth.get("sum"):
+        kw["sum"] = depth["sum"]
+    if depth.get("easy"):
+        kw["easy"] = depth["easy"]
+    kw["theory"] = depth["theory"]
+    kw["int"] = depth["internals"]
+
+    for key in ("prac", "mist", "dbg", "perf", "sec", "iv"):
+        if depth.get(key):
+            kw[key] = depth[key]
+    if depth.get("obj"):
+        kw["obj"] = depth["obj"]
+    else:
+        title = kw.get("title", lid)
+        kw["obj"] = [
+            f"{title}의 동작 원리와 내부 구조 설명",
+            f"{title} 실무 적용·안티패턴·오류 대응",
+            f"{title}과 연관 개념·다음 학습 경로 연결",
+        ]
+    kw["mins"] = max(kw.get("mins", 20), 30)
+
+    expl = depth.get("code_expl", "")
+    kw["codes"] = _apply_code_expl(kw.get("codes", []), expl, lid)
+
+    bads = []
+    for i, c in enumerate(kw.get("bads", [])):
+        c = dict(c)
+        if i == 0 and depth.get("bad_code"):
+            c["code"] = depth["bad_code"]
+            c["out"] = "(실행 비권장 — 안티패턴 학습용)"
+            c["bad"] = True
+            c["expl"] = "검증·구조·보안이 빠진 패턴. 실제 코드에 복사하지 말 것."
+        bads.append(enrich_code(c, lid))
+    kw["bads"] = bads
+
+    goods = []
+    for i, c in enumerate(kw.get("goods", [])):
+        c = dict(c)
+        if i == 0 and depth.get("good_code"):
+            c["code"] = depth["good_code"]
+            c["expl"] = "명시적 구조·검증·책임 분리가 적용된 형태."
+        goods.append(enrich_code(c, lid))
+    kw["goods"] = goods
+
+    kw["review_status"] = "verified"
+    kw["reviewed_at"] = REVIEWED
+    return kw

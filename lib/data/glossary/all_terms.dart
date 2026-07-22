@@ -5,7 +5,8 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-cpu',
     term: 'Cpu',
-    definition: 'CPU는 Fetch-Decode-Execute로 명령을 처리한다.',
+    definition:
+        'CPU는 Fetch-Decode-Execute 사이클로 명령을 실행하며, 클럭·IPC·파이프라인이 실효 성능을 결정한다.',
     easyExplanation: '주방장이 주문을 읽고 조리하듯 CPU는 명령을 가져와 해석·실행한다.',
     domain: ContentDomain.fundamentals,
     relatedLessonIds: const ['fund-cpu'],
@@ -423,7 +424,7 @@ final List<GlossaryTerm> allGlossaryTerms = [
   GlossaryTerm(
     id: 'term-types',
     term: 'Types',
-    definition: '동적 타입이지만 실행 시 타입이 있다.',
+    definition: 'Python은 동적 타입이지만 실행 시점에 타입이 존재하며, 내장형·진실성·타입 검사 규칙을 이해해야 한다.',
     easyExplanation: '상자 라벨은 나중에 붙여도, 상자 종류는 존재한다.',
     domain: ContentDomain.python,
     relatedLessonIds: const ['py-types'],
