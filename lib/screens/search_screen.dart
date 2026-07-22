@@ -121,76 +121,73 @@ class _SearchScreenState extends State<SearchScreen> {
                 onSubmitted: (q) => appState.setSearchQuery(q),
               ),
               const SizedBox(height: 12),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    _FilterChip<ContentDomain>(
-                      label: '도메인',
-                      value: _domain,
-                      items: ContentDomain.values,
-                      labelOf: (d) => d.label,
-                      onChanged: (v) => setState(() => _domain = v),
-                    ),
-                    _FilterChip<Difficulty>(
-                      label: '난이도',
-                      value: _difficulty,
-                      items: Difficulty.values,
-                      labelOf: (d) => d.label,
-                      onChanged: (v) => setState(() => _difficulty = v),
-                    ),
-                    _FilterChip<CareerLevel>(
-                      label: '경력',
-                      value: _career,
-                      items: CareerLevel.values,
-                      labelOf: (d) => d.label,
-                      onChanged: (v) => setState(() => _career = v),
-                    ),
-                    _FilterChip<Importance>(
-                      label: '중요도',
-                      value: _importance,
-                      items: Importance.values,
-                      labelOf: (d) => d.label,
-                      onChanged: (v) => setState(() => _importance = v),
-                    ),
-                    FilterChip(
-                      label: Text(
-                        _maxMinutes == null ? '시간' : '≤$_maxMinutes분',
-                      ),
-                      selected: _maxMinutes != null,
-                      onSelected: (_) {
-                        setState(() {
-                          _maxMinutes = _maxMinutes == null
-                              ? 30
-                              : _maxMinutes == 30
-                              ? 60
-                              : null;
-                        });
-                      },
-                    ),
-                    FilterChip(
-                      label: const Text('완료'),
-                      selected: _completed == true,
-                      onSelected: (_) => setState(() {
-                        _completed = _completed == true ? null : true;
-                      }),
-                    ),
-                    FilterChip(
-                      label: const Text('미완료'),
-                      selected: _completed == false,
-                      onSelected: (_) => setState(() {
-                        _completed = _completed == false ? null : false;
-                      }),
-                    ),
-                    FilterChip(
-                      label: const Text('북마크'),
-                      selected: _bookmarked == true,
-                      onSelected: (_) => setState(() {
-                        _bookmarked = _bookmarked == true ? null : true;
-                      }),
-                    ),
-                  ],
-                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _FilterChip<ContentDomain>(
+                    label: '도메인',
+                    value: _domain,
+                    items: ContentDomain.values,
+                    labelOf: (d) => d.label,
+                    onChanged: (v) => setState(() => _domain = v),
+                  ),
+                  _FilterChip<Difficulty>(
+                    label: '난이도',
+                    value: _difficulty,
+                    items: Difficulty.values,
+                    labelOf: (d) => d.label,
+                    onChanged: (v) => setState(() => _difficulty = v),
+                  ),
+                  _FilterChip<CareerLevel>(
+                    label: '경력',
+                    value: _career,
+                    items: CareerLevel.values,
+                    labelOf: (d) => d.label,
+                    onChanged: (v) => setState(() => _career = v),
+                  ),
+                  _FilterChip<Importance>(
+                    label: '중요도',
+                    value: _importance,
+                    items: Importance.values,
+                    labelOf: (d) => d.label,
+                    onChanged: (v) => setState(() => _importance = v),
+                  ),
+                  FilterChip(
+                    label: Text(_maxMinutes == null ? '시간' : '≤$_maxMinutes분'),
+                    selected: _maxMinutes != null,
+                    onSelected: (_) {
+                      setState(() {
+                        _maxMinutes = _maxMinutes == null
+                            ? 30
+                            : _maxMinutes == 30
+                            ? 60
+                            : null;
+                      });
+                    },
+                  ),
+                  FilterChip(
+                    label: const Text('완료'),
+                    selected: _completed == true,
+                    onSelected: (_) => setState(() {
+                      _completed = _completed == true ? null : true;
+                    }),
+                  ),
+                  FilterChip(
+                    label: const Text('미완료'),
+                    selected: _completed == false,
+                    onSelected: (_) => setState(() {
+                      _completed = _completed == false ? null : false;
+                    }),
+                  ),
+                  FilterChip(
+                    label: const Text('북마크'),
+                    selected: _bookmarked == true,
+                    onSelected: (_) => setState(() {
+                      _bookmarked = _bookmarked == true ? null : true;
+                    }),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               Text(

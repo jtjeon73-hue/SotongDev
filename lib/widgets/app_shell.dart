@@ -19,12 +19,24 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final _searchController = TextEditingController();
+  final _bodyScrollController = ScrollController();
   final Set<String> _expandedGroups = {};
+  String? _lastLocation;
 
   @override
   void dispose() {
     _searchController.dispose();
+    _bodyScrollController.dispose();
     super.dispose();
+  }
+
+  void _scrollBodyToTop() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_bodyScrollController.hasClients) {
+        _bodyScrollController.jumpTo(0);
+      }
+    });
   }
 
   @override
@@ -35,7 +47,12 @@ class _AppShellState extends State<AppShell> {
     final isMobile = width < Breakpoints.mobile;
     final isTablet = width >= Breakpoints.mobile && width < Breakpoints.tablet;
 
-    // Rebuild body on route change so scroll position resets to top.
+    if (_lastLocation != location) {
+      _lastLocation = location;
+      _scrollBodyToTop();
+    }
+
+    // Rebuild body on route change so local scrollables remount at top.
     final body = KeyedSubtree(key: ValueKey(location), child: widget.child);
 
     if (isMobile) {
@@ -50,7 +67,11 @@ class _AppShellState extends State<AppShell> {
             closeOnNavigate: true,
           ),
         ),
-        body: SafeArea(child: body),
+        // Single primary vertical scroll ownership for page content.
+        body: PrimaryScrollController(
+          controller: _bodyScrollController,
+          child: SafeArea(child: body),
+        ),
         bottomNavigationBar: _MobileBottomNav(location: location),
       );
     }

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'providers/app_state.dart';
 import 'routing/app_router.dart';
 import 'services/storage_interface.dart';
+import 'theme/app_scroll_behavior.dart';
 import 'theme/app_theme.dart';
 
 class SotongDevApp extends StatelessWidget {
@@ -24,6 +25,7 @@ class SotongDevApp extends StatelessWidget {
         title: 'SotongDev',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.dark,
+        scrollBehavior: const AppScrollBehavior(),
         routerConfig: createAppRouter(),
       ),
     );

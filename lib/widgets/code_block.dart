@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../models/lesson.dart';
 import '../models/enums.dart';
+import '../models/lesson.dart';
 import '../theme/app_theme.dart';
+import '../theme/responsive.dart';
 
 class CodeBlock extends StatefulWidget {
   const CodeBlock({
@@ -20,7 +21,10 @@ class CodeBlock extends StatefulWidget {
 }
 
 class _CodeBlockState extends State<CodeBlock> {
-  bool _wrap = false;
+  bool? _wrapOverride;
+
+  bool _effectiveWrap(BuildContext context) =>
+      _wrapOverride ?? Breakpoints.isMobile(context);
 
   Future<void> _copy(String text) async {
     await Clipboard.setData(ClipboardData(text: text));
@@ -34,8 +38,11 @@ class _CodeBlockState extends State<CodeBlock> {
   Widget build(BuildContext context) {
     final example = widget.example;
     final codeStyle = AppTheme.codeStyle();
+    final isMobile = Breakpoints.isMobile(context);
+    final wrap = _effectiveWrap(context);
 
     return Container(
+      width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.navyLight,
         borderRadius: BorderRadius.circular(12),
@@ -46,45 +53,41 @@ class _CodeBlockState extends State<CodeBlock> {
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             color: AppColors.sidebarBg,
             child: Row(
               children: [
-                Flexible(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _Badge(text: example.exampleType.label),
-                        const SizedBox(width: 6),
-                        _Badge(text: example.language.toUpperCase()),
-                        if (example.filename != null) ...[
-                          const SizedBox(width: 8),
-                          Text(
-                            example.filename!,
-                            style: AppTheme.codeStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ],
+                Expanded(
+                  child: Text(
+                    [
+                      example.exampleType.label,
+                      example.language.toUpperCase(),
+                      if (example.filename != null) example.filename!,
+                    ].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.codeStyle(
+                      fontSize: 11,
+                      color: AppColors.electricBlue,
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: _wrap ? '가로 스크롤' : '줄바꿈',
+                  tooltip: wrap ? '가로 스크롤' : '줄바꿈',
+                  visualDensity: VisualDensity.compact,
                   icon: Icon(
-                    _wrap ? Icons.wrap_text : Icons.swap_horiz,
+                    wrap ? Icons.wrap_text : Icons.swap_horiz,
                     size: 18,
                     color: AppColors.textSecondary,
                   ),
-                  onPressed: () => setState(() => _wrap = !_wrap),
+                  onPressed: () => setState(() => _wrapOverride = !wrap),
                 ),
                 IconButton(
                   tooltip: '복사',
+                  visualDensity: VisualDensity.compact,
                   icon: const Icon(Icons.copy, size: 18),
                   color: AppColors.textSecondary,
                   onPressed: () => _copy(example.code),
@@ -94,7 +97,7 @@ class _CodeBlockState extends State<CodeBlock> {
           ),
           if (example.runMethod != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Text(
                 '실행: ${example.runMethod}',
                 style: Theme.of(
@@ -105,7 +108,7 @@ class _CodeBlockState extends State<CodeBlock> {
           if (example.verifiedAt != null ||
               example.verificationStatus != VerificationStatus.needsReview)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
               child: Text(
                 '검증: ${example.verificationStatus.label}${example.verifiedAt != null ? ' (${example.verifiedAt})' : ''}',
                 style: Theme.of(
@@ -125,15 +128,11 @@ class _CodeBlockState extends State<CodeBlock> {
             ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: _wrap
-                ? SelectableText(example.code, style: codeStyle)
-                : SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: SelectableText(example.code, style: codeStyle),
-                  ),
+            child: _buildCodeBody(codeStyle, isMobile, wrap),
           ),
           if (widget.showExpectedOutput && example.expectedOutput.isNotEmpty)
             Container(
+              width: double.infinity,
               decoration: const BoxDecoration(
                 border: Border(top: BorderSide(color: AppColors.border)),
               ),
@@ -178,27 +177,26 @@ class _CodeBlockState extends State<CodeBlock> {
       ),
     );
   }
-}
 
-class _Badge extends StatelessWidget {
-  const _Badge({required this.text});
+  Widget _buildCodeBody(TextStyle codeStyle, bool isMobile, bool wrap) {
+    final code = widget.example.code;
 
-  final String text;
+    // Wrapped mode: soft-wrap selectable text. No nested scroll.
+    if (wrap) {
+      return SelectableText(code, style: codeStyle);
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: AppColors.electricBlue.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: AppColors.electricBlue.withValues(alpha: 0.5),
-        ),
-      ),
-      child: Text(
-        text,
-        style: AppTheme.codeStyle(fontSize: 11, color: AppColors.electricBlue),
+    // Horizontal peek mode: plain Text so vertical page drags are not claimed
+    // by text selection / nested scroll gesture arenas.
+    return ScrollConfiguration(
+      behavior: ScrollConfiguration.of(
+        context,
+      ).copyWith(scrollbars: !isMobile, overscroll: false),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        primary: false,
+        physics: const ClampingScrollPhysics(),
+        child: Text(code, style: codeStyle),
       ),
     );
   }

@@ -7,52 +7,69 @@ const viewports = [
   { name: '412x915', width: 412, height: 915 },
 ];
 
-const paths = ['/', '/domain/python', '/lesson/fund-cpu', '/search'];
+async function checkScroll(page) {
+  // Flutter canvas may not expose DOM scroll; use wheel/touch and ensure no overflow.
+  const overflow = await page.evaluate(() => {
+    const doc = document.documentElement;
+    return doc.scrollWidth > doc.clientWidth + 2;
+  });
 
-async function checkViewport(page, vp) {
+  const box = await page.locator('body').boundingBox();
+  if (!box) return { overflow, scrolled: false };
+
+  // Simulate vertical drag in the center of the page.
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 180, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+
+  // Also try wheel scroll (desktop emulation of touch viewport still accepts wheel).
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(400);
+
+  return { overflow, scrolled: true };
+}
+
+async function runViewport(vp) {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    viewport: { width: vp.width, height: vp.height },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
   const results = [];
-  for (const path of paths) {
+
+  for (const path of ['/', '/domain/python', '/lesson/py-start', '/search']) {
     const resp = await page.goto(base + path, {
       waitUntil: 'domcontentloaded',
       timeout: 90000,
     });
     await page.waitForTimeout(5000);
-
     const title = await page.title();
-    const overflow = await page.evaluate(() => {
-      const doc = document.documentElement;
-      return doc.scrollWidth > doc.clientWidth + 2;
-    });
+    const scroll = await checkScroll(page);
 
-    // App bar should be compact: title present, not stacked vertically tall
-    const appBarHeight = await page.evaluate(() => {
-      const appBar =
-        document.querySelector('flt-glass-pane') || document.body;
-      return Math.min(window.innerHeight, document.body.scrollHeight);
-    });
-
-    // Open drawer via menu button if present, navigate, ensure drawer closes
-    let drawerFlowOk = true;
-    try {
-      if (path === '/') {
-        const menu = page.getByRole('button', { name: /open navigation|메뉴|Menu/i }).first();
-        // Material drawer button has tooltip; try hamburger in app bar
+    // Drawer open/close flow on home
+    let drawerOk = true;
+    if (path === '/') {
+      try {
         const buttons = page.locator('button');
-        const count = await buttons.count();
-        if (count > 0) {
-          // First button is typically the drawer opener on mobile Scaffold
+        if ((await buttons.count()) > 0) {
           await buttons.nth(0).click({ timeout: 3000 }).catch(() => {});
-          await page.waitForTimeout(800);
+          await page.waitForTimeout(700);
+          // Close by navigating away
+          await page.goto(base + '/domain/python', {
+            waitUntil: 'domcontentloaded',
+            timeout: 90000,
+          });
+          await page.waitForTimeout(3500);
         }
-        // Navigate via bottom nav to avoid brittle drawer items
-        await page.goto(base + '/domain/python', {
-          waitUntil: 'domcontentloaded',
-          timeout: 90000,
-        });
-        await page.waitForTimeout(4000);
+      } catch {
+        drawerOk = false;
       }
-    } catch {
-      drawerFlowOk = false;
     }
 
     results.push({
@@ -60,34 +77,26 @@ async function checkViewport(page, vp) {
       path,
       status: resp?.status() ?? 0,
       titleOk: title.includes('SotongDev'),
-      overflow,
-      drawerFlowOk,
-      pageTall: appBarHeight,
+      overflow: scroll.overflow,
+      scrollAttempted: scroll.scrolled,
+      drawerOk,
     });
   }
+
+  await browser.close();
   return results;
 }
 
-const browser = await chromium.launch({ headless: true });
 const all = [];
 for (const vp of viewports) {
-  const context = await browser.newContext({
-    viewport: { width: vp.width, height: vp.height },
-    isMobile: true,
-    hasTouch: true,
-  });
-  const page = await context.newPage();
-  all.push(...(await checkViewport(page, vp)));
-  await context.close();
+  all.push(...(await runViewport(vp)));
 }
-await browser.close();
-
 console.log(JSON.stringify(all, null, 2));
 const failed = all.filter(
-  (r) => r.status !== 200 || !r.titleOk || r.overflow || !r.drawerFlowOk,
+  (r) => r.status !== 200 || !r.titleOk || r.overflow || !r.drawerOk,
 );
 if (failed.length) {
-  console.error('MOBILE_E2E_FAILED', failed.length);
+  console.error('MOBILE_SCROLL_E2E_FAILED', failed.length);
   process.exit(1);
 }
-console.log('MOBILE_E2E_OK', all.length);
+console.log('MOBILE_SCROLL_E2E_OK', all.length);

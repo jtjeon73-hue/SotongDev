@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../theme/responsive.dart';
 import '../widgets/section_card.dart';
 
 class CompareScreen extends StatelessWidget {
@@ -21,64 +22,66 @@ class CompareScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Python vs Dart 비교',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '두 언어의 핵심 차이를 한눈에 비교합니다',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 24),
-              SectionCard(
-                title: '비교표',
-                icon: Icons.compare_arrows,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: DataTable(
-                    headingRowColor: WidgetStateProperty.all(
-                      AppColors.navyLight,
-                    ),
-                    columns: const [
-                      DataColumn(label: Text('항목')),
-                      DataColumn(label: Text('Python')),
-                      DataColumn(label: Text('Dart')),
-                    ],
-                    rows: _rows
-                        .map(
-                          (row) => DataRow(
-                            cells: [
-                              DataCell(
-                                Text(
-                                  row.$1,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                  ),
+    final isMobile = Breakpoints.isMobile(context);
+    return PageScroll(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Python vs Dart 비교',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '두 언어의 핵심 차이를 한눈에 비교합니다',
+            maxLines: isMobile ? 2 : 3,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+          ),
+          const SizedBox(height: 24),
+          SectionCard(
+            title: '비교표',
+            icon: Icons.compare_arrows,
+            child: ScrollConfiguration(
+              behavior: ScrollConfiguration.of(
+                context,
+              ).copyWith(scrollbars: !isMobile, overscroll: false),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                primary: false,
+                physics: const ClampingScrollPhysics(),
+                child: DataTable(
+                  headingRowColor: WidgetStateProperty.all(AppColors.navyLight),
+                  columns: const [
+                    DataColumn(label: Text('항목')),
+                    DataColumn(label: Text('Python')),
+                    DataColumn(label: Text('Dart')),
+                  ],
+                  rows: _rows
+                      .map(
+                        (row) => DataRow(
+                          cells: [
+                            DataCell(
+                              Text(
+                                row.$1,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              DataCell(Text(row.$2)),
-                              DataCell(Text(row.$3)),
-                            ],
-                          ),
-                        )
-                        .toList(),
-                  ),
+                            ),
+                            DataCell(Text(row.$2)),
+                            DataCell(Text(row.$3)),
+                          ],
+                        ),
+                      )
+                      .toList(),
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

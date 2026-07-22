@@ -85,168 +85,147 @@ class _DomainScreenState extends State<DomainScreen> {
     }
 
     final isMobile = Breakpoints.isMobile(context);
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(isMobile ? 16 : 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CompactTitle(
-                title,
-                maxLines: isMobile ? 2 : 3,
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontSize: isMobile ? 22 : null,
+    final filterChips = [
+      _FilterChip<Difficulty>(
+        label: '난이도',
+        value: _difficulty,
+        items: Difficulty.values,
+        labelOf: (d) => d.label,
+        onChanged: (v) => setState(() => _difficulty = v),
+      ),
+      _FilterChip<CareerLevel>(
+        label: '경력',
+        value: _career,
+        items: CareerLevel.values,
+        labelOf: (d) => d.label,
+        onChanged: (v) => setState(() => _career = v),
+      ),
+      FilterChip(
+        label: const Text('완료'),
+        selected: _completed == true,
+        onSelected: (_) => setState(() {
+          _completed = _completed == true ? null : true;
+        }),
+      ),
+      FilterChip(
+        label: const Text('미완료'),
+        selected: _completed == false,
+        onSelected: (_) => setState(() {
+          _completed = _completed == false ? null : false;
+        }),
+      ),
+      FilterChip(
+        label: const Text('북마크'),
+        selected: _bookmarked == true,
+        onSelected: (_) => setState(() {
+          _bookmarked = _bookmarked == true ? null : true;
+        }),
+      ),
+    ];
+
+    return PageScroll(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CompactTitle(
+            title,
+            maxLines: isMobile ? 2 : 3,
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              fontSize: isMobile ? 22 : null,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            description,
+            maxLines: isMobile ? 2 : 4,
+            overflow: TextOverflow.ellipsis,
+            style: isMobile
+                ? Theme.of(context).textTheme.bodySmall
+                : Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 12),
+          SectionCard(
+            title: '과정 개요',
+            icon: Icons.school_outlined,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _StatRow('총 강의', '${allItems.length}개'),
+                _StatRow('예상 학습시간', '약 $totalMinutes분'),
+                _StatRow(
+                  '완료율',
+                  '${completion.toStringAsFixed(0)}% ($done/${allItems.length})',
                 ),
-              ),
-              const SizedBox(height: 8),
-              if (!isMobile || description.length < 80)
-                Text(
-                  description,
-                  maxLines: isMobile ? 2 : 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              if (!isMobile || description.length < 80)
-                const SizedBox(height: 16),
-              if (isMobile && description.length >= 80) ...[
-                Text(
-                  description,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 12),
+                if (diffDist.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text('난이도 분포', style: Theme.of(context).textTheme.labelLarge),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: diffDist.entries.map((e) {
+                      return Chip(
+                        label: Text('${e.key.label} ${e.value}'),
+                        visualDensity: VisualDensity.compact,
+                      );
+                    }).toList(),
+                  ),
+                ],
               ],
-              SectionCard(
-                title: '과정 개요',
-                icon: Icons.school_outlined,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _StatRow('총 강의', '${allItems.length}개'),
-                    _StatRow('예상 학습시간', '약 $totalMinutes분'),
-                    _StatRow(
-                      '완료율',
-                      '${completion.toStringAsFixed(0)}% ($done/${allItems.length})',
-                    ),
-                    if (diffDist.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        '난이도 분포',
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      const SizedBox(height: 4),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        children: diffDist.entries.map((e) {
-                          return Chip(
-                            label: Text('${e.key.label} ${e.value}'),
-                            visualDensity: VisualDensity.compact,
-                          );
-                        }).toList(),
-                      ),
-                    ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(spacing: 8, runSpacing: 8, children: filterChips),
+          const SizedBox(height: 16),
+          Text(
+            '강의 목록 ${items.length}개',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 12),
+          if (items.isEmpty)
+            SectionCard(
+              title: '콘텐츠 준비 중',
+              icon: Icons.hourglass_empty,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('필터 조건에 맞는 강의가 없습니다.'),
+                  if (widget.menuId != null) ...[
+                    const SizedBox(height: 12),
+                    Text('메뉴 ID: ${widget.menuId}'),
                   ],
-                ),
+                ],
               ),
-              const SizedBox(height: 12),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    _FilterChip<Difficulty>(
-                      label: '난이도',
-                      value: _difficulty,
-                      items: Difficulty.values,
-                      labelOf: (d) => d.label,
-                      onChanged: (v) => setState(() => _difficulty = v),
-                    ),
-                    _FilterChip<CareerLevel>(
-                      label: '경력',
-                      value: _career,
-                      items: CareerLevel.values,
-                      labelOf: (d) => d.label,
-                      onChanged: (v) => setState(() => _career = v),
-                    ),
-                    FilterChip(
-                      label: const Text('완료'),
-                      selected: _completed == true,
-                      onSelected: (_) => setState(() {
-                        _completed = _completed == true ? null : true;
-                      }),
-                    ),
-                    FilterChip(
-                      label: const Text('미완료'),
-                      selected: _completed == false,
-                      onSelected: (_) => setState(() {
-                        _completed = _completed == false ? null : false;
-                      }),
-                    ),
-                    FilterChip(
-                      label: const Text('북마크'),
-                      selected: _bookmarked == true,
-                      onSelected: (_) => setState(() {
-                        _bookmarked = _bookmarked == true ? null : true;
-                      }),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                '강의 목록 ${items.length}개',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 12),
-              if (items.isEmpty)
-                SectionCard(
-                  title: '콘텐츠 준비 중',
-                  icon: Icons.hourglass_empty,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            )
+          else
+            ...items.map((lesson) {
+              return Card(
+                child: ListTile(
+                  title: Text(lesson.title),
+                  subtitle: Text(
+                    '${lesson.chapter} · ${lesson.estimatedMinutes}분 · ${lesson.reviewStatus.label}',
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text('필터 조건에 맞는 강의가 없습니다.'),
-                      if (widget.menuId != null) ...[
-                        const SizedBox(height: 12),
-                        Text('메뉴 ID: ${widget.menuId}'),
-                      ],
+                      if (appState.isLessonComplete(lesson.id))
+                        const Icon(
+                          Icons.check_circle,
+                          color: Colors.green,
+                          size: 18,
+                        ),
+                      const SizedBox(width: 8),
+                      DifficultyBadge(
+                        difficulty: lesson.difficulty,
+                        compact: true,
+                      ),
                     ],
                   ),
-                )
-              else
-                ...items.map((lesson) {
-                  return Card(
-                    child: ListTile(
-                      title: Text(lesson.title),
-                      subtitle: Text(
-                        '${lesson.chapter} · ${lesson.estimatedMinutes}분 · ${lesson.reviewStatus.label}',
-                      ),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (appState.isLessonComplete(lesson.id))
-                            const Icon(
-                              Icons.check_circle,
-                              color: Colors.green,
-                              size: 18,
-                            ),
-                          const SizedBox(width: 8),
-                          DifficultyBadge(
-                            difficulty: lesson.difficulty,
-                            compact: true,
-                          ),
-                        ],
-                      ),
-                      onTap: () => context.go('/lesson/${lesson.id}'),
-                    ),
-                  );
-                }),
-            ],
-          ),
-        ),
+                  onTap: () => context.go('/lesson/${lesson.id}'),
+                ),
+              );
+            }),
+        ],
       ),
     );
   }

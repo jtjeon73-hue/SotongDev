@@ -34,234 +34,216 @@ class LessonScreen extends StatelessWidget {
     final bookmarked = appState.isBookmarked(lesson.id);
     final isMobile = Breakpoints.isMobile(context);
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(isMobile ? 16 : 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
-          child: Column(
+    return PageScroll(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CompactTitle(
-                          lesson.title,
-                          maxLines: isMobile ? 2 : 3,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(fontSize: isMobile ? 22 : null),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          '${lesson.course} · ${lesson.chapter} · ${lesson.section}',
-                          maxLines: isMobile ? 2 : 3,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: AppColors.textSecondary),
-                        ),
-                      ],
-                    ),
-                  ),
-                  DifficultyBadge(difficulty: lesson.difficulty),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  Chip(label: Text(lesson.domain.label)),
-                  Chip(label: Text('${lesson.estimatedMinutes}분')),
-                  Chip(label: Text(lesson.importance.label)),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  FilledButton.icon(
-                    onPressed: () =>
-                        appState.markComplete(lesson.id, complete: !complete),
-                    icon: Icon(
-                      complete
-                          ? Icons.check_circle
-                          : Icons.check_circle_outline,
-                    ),
-                    label: Text(complete ? '완료됨' : '완료 표시'),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => appState.toggleBookmark(lesson.id),
-                    icon: Icon(
-                      bookmarked ? Icons.bookmark : Icons.bookmark_border,
-                    ),
-                    label: const Text('북마크'),
-                  ),
-                  if (lesson.quizIds.isNotEmpty)
-                    OutlinedButton(
-                      onPressed: () =>
-                          context.go('/quiz/${lesson.quizIds.first}'),
-                      child: const Text('퀴즈 풀기'),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              SectionCard(
-                title: '학습 목표',
-                icon: Icons.flag_outlined,
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: lesson.objectives
-                      .map(
-                        (o) => Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Icon(
-                                Icons.check,
-                                size: 16,
-                                color: AppColors.teal,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(child: Text(o)),
-                            ],
-                          ),
-                        ),
-                      )
-                      .toList(),
+                  children: [
+                    CompactTitle(
+                      lesson.title,
+                      maxLines: isMobile ? 2 : 3,
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(fontSize: isMobile ? 22 : null),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${lesson.course} · ${lesson.chapter} · ${lesson.section}',
+                      maxLines: isMobile ? 2 : 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 16),
-              SectionCard(
-                title: '핵심 개념',
-                icon: Icons.lightbulb_outline,
-                child: Text(lesson.summary),
-              ),
-              const SizedBox(height: 16),
-              SectionCard(
-                title: '쉬운 설명',
-                icon: Icons.chat_bubble_outline,
-                child: Text(lesson.easyExplanation),
-              ),
-              const SizedBox(height: 16),
-              SectionCard(
-                title: '이론',
-                icon: Icons.menu_book,
-                child: Text(lesson.theory),
-              ),
-              if (lesson.internals.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SectionCard(
-                  title: '내부 동작',
-                  icon: Icons.settings_suggest_outlined,
-                  child: Text(lesson.internals),
-                ),
-              ],
-              if (lesson.codeExamples.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SectionCard(
-                  title: '코드 예제',
-                  icon: Icons.code,
-                  child: Column(
-                    children: lesson.codeExamples
-                        .map(
-                          (e) => Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: CodeBlock(example: e),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-              ],
-              if (lesson.badExamples.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SectionCard(
-                  title: '잘못된 예',
-                  icon: Icons.warning_amber,
-                  child: Column(
-                    children: lesson.badExamples
-                        .map(
-                          (e) => Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: CodeBlock(example: e),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-              ],
-              if (lesson.improvedExamples.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SectionCard(
-                  title: '개선된 예',
-                  icon: Icons.auto_fix_high,
-                  child: Column(
-                    children: lesson.improvedExamples
-                        .map(
-                          (e) => Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: CodeBlock(example: e),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-              ],
-              if (lesson.practicalCases.isNotEmpty)
-                _BulletSection(
-                  '실무 사례',
-                  lesson.practicalCases,
-                  Icons.work_outline,
-                ),
-              if (lesson.commonMistakes.isNotEmpty)
-                _BulletSection(
-                  '흔한 실수',
-                  lesson.commonMistakes,
-                  Icons.error_outline,
-                ),
-              if (lesson.debugTips.isNotEmpty)
-                _BulletSection(
-                  '디버깅 팁',
-                  lesson.debugTips,
-                  Icons.bug_report_outlined,
-                ),
-              if (lesson.performanceNotes.isNotEmpty)
-                _BulletSection('성능 노트', lesson.performanceNotes, Icons.speed),
-              if (lesson.securityNotes.isNotEmpty)
-                _BulletSection('보안 노트', lesson.securityNotes, Icons.security),
-              if (lesson.interviewQuestions.isNotEmpty)
-                _BulletSection(
-                  '면접 질문',
-                  lesson.interviewQuestions,
-                  Icons.record_voice_over_outlined,
-                ),
-              if (lesson.sources.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SectionCard(
-                  title: '출처',
-                  icon: Icons.link,
-                  child: Column(
-                    children: lesson.sources.map((s) {
-                      return ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(s.name),
-                        subtitle: Text(s.url),
-                        trailing: const Icon(Icons.open_in_new, size: 16),
-                        onTap: () => launchUrl(Uri.parse(s.url)),
-                      );
-                    }).toList(),
-                  ),
-                ),
-              ],
+              DifficultyBadge(difficulty: lesson.difficulty),
             ],
           ),
-        ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              Chip(label: Text(lesson.domain.label)),
+              Chip(label: Text('${lesson.estimatedMinutes}분')),
+              Chip(label: Text(lesson.importance.label)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                onPressed: () =>
+                    appState.markComplete(lesson.id, complete: !complete),
+                icon: Icon(
+                  complete ? Icons.check_circle : Icons.check_circle_outline,
+                ),
+                label: Text(complete ? '완료됨' : '완료 표시'),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => appState.toggleBookmark(lesson.id),
+                icon: Icon(bookmarked ? Icons.bookmark : Icons.bookmark_border),
+                label: const Text('북마크'),
+              ),
+              if (lesson.quizIds.isNotEmpty)
+                OutlinedButton(
+                  onPressed: () => context.go('/quiz/${lesson.quizIds.first}'),
+                  child: const Text('퀴즈 풀기'),
+                ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          SectionCard(
+            title: '학습 목표',
+            icon: Icons.flag_outlined,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: lesson.objectives
+                  .map(
+                    (o) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.check,
+                            size: 16,
+                            color: AppColors.teal,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(child: Text(o)),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          const SizedBox(height: 16),
+          SectionCard(
+            title: '핵심 개념',
+            icon: Icons.lightbulb_outline,
+            child: Text(lesson.summary),
+          ),
+          const SizedBox(height: 16),
+          SectionCard(
+            title: '쉬운 설명',
+            icon: Icons.chat_bubble_outline,
+            child: Text(lesson.easyExplanation),
+          ),
+          const SizedBox(height: 16),
+          SectionCard(
+            title: '이론',
+            icon: Icons.menu_book,
+            child: Text(lesson.theory),
+          ),
+          if (lesson.internals.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: '내부 동작',
+              icon: Icons.settings_suggest_outlined,
+              child: Text(lesson.internals),
+            ),
+          ],
+          if (lesson.codeExamples.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: '코드 예제',
+              icon: Icons.code,
+              child: Column(
+                children: lesson.codeExamples
+                    .map(
+                      (e) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: CodeBlock(example: e),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ],
+          if (lesson.badExamples.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: '잘못된 예',
+              icon: Icons.warning_amber,
+              child: Column(
+                children: lesson.badExamples
+                    .map(
+                      (e) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: CodeBlock(example: e),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ],
+          if (lesson.improvedExamples.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: '개선된 예',
+              icon: Icons.auto_fix_high,
+              child: Column(
+                children: lesson.improvedExamples
+                    .map(
+                      (e) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: CodeBlock(example: e),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ],
+          if (lesson.practicalCases.isNotEmpty)
+            _BulletSection('실무 사례', lesson.practicalCases, Icons.work_outline),
+          if (lesson.commonMistakes.isNotEmpty)
+            _BulletSection('흔한 실수', lesson.commonMistakes, Icons.error_outline),
+          if (lesson.debugTips.isNotEmpty)
+            _BulletSection(
+              '디버깅 팁',
+              lesson.debugTips,
+              Icons.bug_report_outlined,
+            ),
+          if (lesson.performanceNotes.isNotEmpty)
+            _BulletSection('성능 노트', lesson.performanceNotes, Icons.speed),
+          if (lesson.securityNotes.isNotEmpty)
+            _BulletSection('보안 노트', lesson.securityNotes, Icons.security),
+          if (lesson.interviewQuestions.isNotEmpty)
+            _BulletSection(
+              '면접 질문',
+              lesson.interviewQuestions,
+              Icons.record_voice_over_outlined,
+            ),
+          if (lesson.sources.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            SectionCard(
+              title: '출처',
+              icon: Icons.link,
+              child: Column(
+                children: lesson.sources.map((s) {
+                  return ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(s.name),
+                    subtitle: Text(s.url),
+                    trailing: const Icon(Icons.open_in_new, size: 16),
+                    onTap: () => launchUrl(Uri.parse(s.url)),
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

@@ -21,309 +21,295 @@ class DashboardScreen extends StatelessWidget {
     final now = DateTime.now();
 
     final isMobile = Breakpoints.isMobile(context);
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(isMobile ? 16 : 24),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _HeroHeader(appState: appState),
-              SizedBox(height: isMobile ? 16 : 24),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final wide = constraints.maxWidth > 900;
-                  return Flex(
-                    direction: wide ? Axis.horizontal : Axis.vertical,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Flexible(
-                        flex: wide ? 2 : 0,
-                        fit: wide ? FlexFit.tight : FlexFit.loose,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            DashboardSection(
-                              title: '오늘의 학습',
-                              action: TextButton(
-                                onPressed: () => context.go('/today'),
-                                child: const Text('자세히'),
-                              ),
-                              child: SectionCard(
-                                title: '오늘 학습 목표',
-                                icon: Icons.today,
-                                child: Row(
+    return PageScroll(
+      maxWidth: 1200,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _HeroHeader(appState: appState),
+          SizedBox(height: isMobile ? 16 : 24),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final wide = constraints.maxWidth > 900;
+              return Flex(
+                direction: wide ? Axis.horizontal : Axis.vertical,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Flexible(
+                    flex: wide ? 2 : 0,
+                    fit: wide ? FlexFit.tight : FlexFit.loose,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DashboardSection(
+                          title: '오늘의 학습',
+                          action: TextButton(
+                            onPressed: () => context.go('/today'),
+                            child: const Text('자세히'),
+                          ),
+                          child: SectionCard(
+                            title: '오늘 학습 목표',
+                            icon: Icons.today,
+                            child: Row(
+                              children: [
+                                ProgressRing(
+                                  percent:
+                                      appState.settings.dailyGoalMinutes == 0
+                                      ? 0
+                                      : (appState.todayStudyMinutes /
+                                                appState
+                                                    .settings
+                                                    .dailyGoalMinutes *
+                                                100)
+                                            .clamp(0, 100),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '${appState.todayStudyMinutes}분 / ${appState.settings.dailyGoalMinutes}분',
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '이번 주 ${appState.weeklyStudyMinutes}분 학습',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: AppColors.textSecondary,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        DashboardSection(
+                          title: '학습 이어하기',
+                          child: _ContinueCard(appState: appState),
+                        ),
+                        const SizedBox(height: 20),
+                        DashboardSection(
+                          title: '전체 진행률',
+                          child: SectionCard(
+                            title: '학습 완료율',
+                            icon: Icons.insights,
+                            child: Column(
+                              children: [
+                                Row(
                                   children: [
                                     ProgressRing(
-                                      percent:
-                                          appState.settings.dailyGoalMinutes ==
-                                              0
-                                          ? 0
-                                          : (appState.todayStudyMinutes /
-                                                    appState
-                                                        .settings
-                                                        .dailyGoalMinutes *
-                                                    100)
-                                                .clamp(0, 100),
+                                      percent: appState.overallProgressPercent,
+                                      size: 72,
                                     ),
                                     const SizedBox(width: 16),
                                     Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '${appState.todayStudyMinutes}분 / ${appState.settings.dailyGoalMinutes}분',
-                                            style: Theme.of(
-                                              context,
-                                            ).textTheme.titleMedium,
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            '이번 주 ${appState.weeklyStudyMinutes}분 학습',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  color:
-                                                      AppColors.textSecondary,
-                                                ),
-                                          ),
-                                        ],
+                                      child: LinearProgressIndicator(
+                                        value:
+                                            appState.overallProgressPercent /
+                                            100,
+                                        minHeight: 8,
+                                        borderRadius: BorderRadius.circular(4),
                                       ),
                                     ),
                                   ],
                                 ),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            DashboardSection(
-                              title: '학습 이어하기',
-                              child: _ContinueCard(appState: appState),
-                            ),
-                            const SizedBox(height: 20),
-                            DashboardSection(
-                              title: '전체 진행률',
-                              child: SectionCard(
-                                title: '학습 완료율',
-                                icon: Icons.insights,
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      children: [
-                                        ProgressRing(
-                                          percent:
-                                              appState.overallProgressPercent,
-                                          size: 72,
-                                        ),
-                                        const SizedBox(width: 16),
-                                        Expanded(
-                                          child: LinearProgressIndicator(
-                                            value:
-                                                appState
-                                                    .overallProgressPercent /
-                                                100,
-                                            minHeight: 8,
-                                            borderRadius: BorderRadius.circular(
-                                              4,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 16),
-                                    Wrap(
-                                      spacing: 8,
-                                      runSpacing: 8,
-                                      children: appState.domainProgress.entries
-                                          .where(
-                                            (e) => repo
-                                                .lessonsByDomain(e.key)
-                                                .isNotEmpty,
-                                          )
-                                          .map(
-                                            (e) => _DomainChip(
-                                              domain: e.key,
-                                              percent: e.value,
-                                            ),
-                                          )
-                                          .toList(),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: wide ? 24 : 0, height: wide ? 0 : 24),
-                      Flexible(
-                        fit: wide ? FlexFit.tight : FlexFit.loose,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            DashboardSection(
-                              title: '오늘의 팁',
-                              child: Column(
-                                children: [
-                                  _TipTile(
-                                    title: '오늘의 코드',
-                                    value:
-                                        repo.tipLessonForDay(now)?.title ??
-                                        '콘텐츠 준비 중',
-                                    icon: Icons.code,
-                                    onTap: repo.tipLessonForDay(now) == null
-                                        ? null
-                                        : () => context.go(
-                                            '/lesson/${repo.tipLessonForDay(now)!.id}',
-                                          ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  _TipTile(
-                                    title: '오늘의 용어',
-                                    value:
-                                        repo.tipTermForDay(now)?.term ??
-                                        '콘텐츠 준비 중',
-                                    icon: Icons.menu_book_outlined,
-                                    onTap: () => context.go('/glossary'),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  _TipTile(
-                                    title: '오늘의 Git/명령',
-                                    value:
-                                        repo.tipCommandForDay(now)?.command ??
-                                        '콘텐츠 준비 중',
-                                    icon: Icons.terminal,
-                                  ),
-                                  const SizedBox(height: 8),
-                                  _TipTile(
-                                    title: '오늘의 AI 활용',
-                                    value: '프롬프트를 구체적으로 작성하세요',
-                                    icon: Icons.auto_awesome,
-                                    onTap: () => context.go('/domain/ai'),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            DashboardSection(
-                              title: '역량 맵',
-                              child: SectionCard(
-                                title: '도메인별 숙련도',
-                                icon: Icons.hexagon_outlined,
-                                child: Wrap(
+                                const SizedBox(height: 16),
+                                Wrap(
                                   spacing: 8,
                                   runSpacing: 8,
-                                  children: ContentDomain.values.map((d) {
-                                    final pct = appState.domainProgress[d] ?? 0;
-                                    return Chip(
-                                      avatar: CircleAvatar(
-                                        backgroundColor: AppColors.electricBlue
-                                            .withValues(alpha: 0.2),
-                                        child: Text(
-                                          '${pct.toInt()}',
-                                          style: const TextStyle(fontSize: 10),
+                                  children: appState.domainProgress.entries
+                                      .where(
+                                        (e) => repo
+                                            .lessonsByDomain(e.key)
+                                            .isNotEmpty,
+                                      )
+                                      .map(
+                                        (e) => _DomainChip(
+                                          domain: e.key,
+                                          percent: e.value,
                                         ),
-                                      ),
-                                      label: Text(d.label),
-                                    );
-                                  }).toList(),
+                                      )
+                                      .toList(),
                                 ),
-                              ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: 24),
-              DashboardSection(
-                title: '최근 · 즐겨찾기 · 복습',
-                child: LayoutBuilder(
-                  builder: (context, c) {
-                    final cols = c.maxWidth > 900 ? 3 : 1;
-                    return GridView.count(
-                      crossAxisCount: cols,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
-                      childAspectRatio: cols == 1 ? 2.5 : 1.4,
-                      children: [
-                        _ListPanel(
-                          title: '최근 학습',
-                          empty: '최근 학습 기록이 없습니다',
-                          items: appState.recentLessonObjects
-                              .map((l) => _LinkItem(l.title, '/lesson/${l.id}'))
-                              .toList(),
-                        ),
-                        _ListPanel(
-                          title: '즐겨찾기',
-                          empty: '즐겨찾기한 항목이 없습니다',
-                          items: appState.bookmarkedLessons
-                              .map((l) => _LinkItem(l.title, '/lesson/${l.id}'))
-                              .toList(),
-                          actionRoute: '/bookmarks',
-                        ),
-                        _ListPanel(
-                          title: '틀린 퀴즈',
-                          empty: '틀린 퀴즈가 없습니다',
-                          items: appState.wrongQuizzes
-                              .map(
-                                (q) => _LinkItem(q.question, '/quiz/${q.id}'),
-                              )
-                              .toList(),
-                          actionRoute: '/quizzes',
+                          ),
                         ),
                       ],
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 24),
-              DashboardSection(
-                title: '복습 추천',
-                child: appState.reviewSuggestions.isEmpty
-                    ? const EmptyContentPlaceholder(
-                        message: '학습 콘텐츠가 등록되면 추천이 표시됩니다',
-                      )
-                    : Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: appState.reviewSuggestions.map((l) {
-                          return ActionChip(
-                            label: Text(l.title),
-                            avatar: DifficultyBadge(
-                              difficulty: l.difficulty,
-                              compact: true,
+                    ),
+                  ),
+                  SizedBox(width: wide ? 24 : 0, height: wide ? 0 : 24),
+                  Flexible(
+                    fit: wide ? FlexFit.tight : FlexFit.loose,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        DashboardSection(
+                          title: '오늘의 팁',
+                          child: Column(
+                            children: [
+                              _TipTile(
+                                title: '오늘의 코드',
+                                value:
+                                    repo.tipLessonForDay(now)?.title ??
+                                    '콘텐츠 준비 중',
+                                icon: Icons.code,
+                                onTap: repo.tipLessonForDay(now) == null
+                                    ? null
+                                    : () => context.go(
+                                        '/lesson/${repo.tipLessonForDay(now)!.id}',
+                                      ),
+                              ),
+                              const SizedBox(height: 8),
+                              _TipTile(
+                                title: '오늘의 용어',
+                                value:
+                                    repo.tipTermForDay(now)?.term ?? '콘텐츠 준비 중',
+                                icon: Icons.menu_book_outlined,
+                                onTap: () => context.go('/glossary'),
+                              ),
+                              const SizedBox(height: 8),
+                              _TipTile(
+                                title: '오늘의 Git/명령',
+                                value:
+                                    repo.tipCommandForDay(now)?.command ??
+                                    '콘텐츠 준비 중',
+                                icon: Icons.terminal,
+                              ),
+                              const SizedBox(height: 8),
+                              _TipTile(
+                                title: '오늘의 AI 활용',
+                                value: '프롬프트를 구체적으로 작성하세요',
+                                icon: Icons.auto_awesome,
+                                onTap: () => context.go('/domain/ai'),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        DashboardSection(
+                          title: '역량 맵',
+                          child: SectionCard(
+                            title: '도메인별 숙련도',
+                            icon: Icons.hexagon_outlined,
+                            child: Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: ContentDomain.values.map((d) {
+                                final pct = appState.domainProgress[d] ?? 0;
+                                return Chip(
+                                  avatar: CircleAvatar(
+                                    backgroundColor: AppColors.electricBlue
+                                        .withValues(alpha: 0.2),
+                                    child: Text(
+                                      '${pct.toInt()}',
+                                      style: const TextStyle(fontSize: 10),
+                                    ),
+                                  ),
+                                  label: Text(d.label),
+                                );
+                              }).toList(),
                             ),
-                            onPressed: () => context.go('/lesson/${l.id}'),
-                          );
-                        }).toList(),
-                      ),
-              ),
-              const SizedBox(height: 24),
-              DashboardSection(
-                title: '빠른 링크',
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final item in menuCatalog.first.items)
-                      OutlinedButton.icon(
-                        onPressed: () => context.go(item.route),
-                        icon: const Icon(Icons.arrow_forward, size: 16),
-                        label: Text(item.title),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
-        ),
+          const SizedBox(height: 24),
+          DashboardSection(
+            title: '최근 · 즐겨찾기 · 복습',
+            child: LayoutBuilder(
+              builder: (context, c) {
+                final cols = c.maxWidth > 900 ? 3 : 1;
+                return GridView.count(
+                  crossAxisCount: cols,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: cols == 1 ? 2.5 : 1.4,
+                  children: [
+                    _ListPanel(
+                      title: '최근 학습',
+                      empty: '최근 학습 기록이 없습니다',
+                      items: appState.recentLessonObjects
+                          .map((l) => _LinkItem(l.title, '/lesson/${l.id}'))
+                          .toList(),
+                    ),
+                    _ListPanel(
+                      title: '즐겨찾기',
+                      empty: '즐겨찾기한 항목이 없습니다',
+                      items: appState.bookmarkedLessons
+                          .map((l) => _LinkItem(l.title, '/lesson/${l.id}'))
+                          .toList(),
+                      actionRoute: '/bookmarks',
+                    ),
+                    _ListPanel(
+                      title: '틀린 퀴즈',
+                      empty: '틀린 퀴즈가 없습니다',
+                      items: appState.wrongQuizzes
+                          .map((q) => _LinkItem(q.question, '/quiz/${q.id}'))
+                          .toList(),
+                      actionRoute: '/quizzes',
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 24),
+          DashboardSection(
+            title: '복습 추천',
+            child: appState.reviewSuggestions.isEmpty
+                ? const EmptyContentPlaceholder(
+                    message: '학습 콘텐츠가 등록되면 추천이 표시됩니다',
+                  )
+                : Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: appState.reviewSuggestions.map((l) {
+                      return ActionChip(
+                        label: Text(l.title),
+                        avatar: DifficultyBadge(
+                          difficulty: l.difficulty,
+                          compact: true,
+                        ),
+                        onPressed: () => context.go('/lesson/${l.id}'),
+                      );
+                    }).toList(),
+                  ),
+          ),
+          const SizedBox(height: 24),
+          DashboardSection(
+            title: '빠른 링크',
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final item in menuCatalog.first.items)
+                  OutlinedButton.icon(
+                    onPressed: () => context.go(item.route),
+                    icon: const Icon(Icons.arrow_forward, size: 16),
+                    label: Text(item.title),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -46,11 +46,51 @@ class CompactTitle extends StatelessWidget {
   }
 }
 
-/// Close drawer (if open), navigate, and rely on KeyedSubtree scroll reset.
+/// Close drawer fully, then navigate on the next frame so no barrier remains.
 void navigateFromMenu(BuildContext context, String route) {
   final scaffold = Scaffold.maybeOf(context);
-  if (scaffold?.isDrawerOpen ?? false) {
+  final isOpen = scaffold?.isDrawerOpen ?? false;
+
+  if (isOpen) {
     Navigator.of(context).pop();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.mounted) return;
+      context.go(route);
+    });
+    return;
   }
   context.go(route);
+}
+
+/// Standard page vertical scroll for content screens (single primary scroll).
+class PageScroll extends StatelessWidget {
+  const PageScroll({
+    super.key,
+    required this.child,
+    this.padding,
+    this.maxWidth = 900,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = Breakpoints.isMobile(context);
+    return SingleChildScrollView(
+      primary: true,
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: ClampingScrollPhysics(),
+      ),
+      padding: padding ?? EdgeInsets.all(isMobile ? 16 : 24),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth, minWidth: 0),
+          child: child,
+        ),
+      ),
+    );
+  }
 }
