@@ -35,7 +35,7 @@ Future<void> main() async {
         continue;
       }
 
-      if (!c.code.contains('void main')) {
+      if (!RegExp(r'\bmain\s*\(').hasMatch(c.code)) {
         warnings.add('${c.id}: no main - static only');
         continue;
       }

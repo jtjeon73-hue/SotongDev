@@ -1000,5 +1000,5 @@ final List<CommandShortcut> allCommandShortcuts = [
     description: 'pytest 명령',
     tags: const ['python'],
     isShortcut: false,
-  ),
+  )
 ];

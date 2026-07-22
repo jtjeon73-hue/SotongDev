@@ -1,3 +1,4 @@
+
 import '../models/glossary.dart';
 import '../models/lesson.dart';
 import '../models/quiz.dart';
@@ -16,17 +17,7 @@ import 'glossary/all_terms.dart';
 import 'commands/all_commands.dart';
 import 'roadmaps/all_roadmaps.dart';
 
-final List<Lesson> allLessons = [
-  ...fundamentalsLessons,
-  ...pythonLessons,
-  ...dartLessons,
-  ...flutterLessons,
-  ...toolsLessons,
-  ...practicalLessons,
-  ...seniorLessons,
-  ...aiLessons,
-  ...projectsLessons,
-];
+final List<Lesson> allLessons = [...fundamentalsLessons, ...pythonLessons, ...dartLessons, ...flutterLessons, ...toolsLessons, ...practicalLessons, ...seniorLessons, ...aiLessons, ...projectsLessons];
 final List<QuizQuestion> allQuizzes = allQuizQuestions;
 final List<GlossaryTerm> allTerms = allGlossaryTerms;
 final List<CommandShortcut> allCommands = allCommandShortcuts;

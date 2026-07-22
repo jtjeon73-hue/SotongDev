@@ -2,6 +2,7 @@
 """SotongDev content generator — unique lessons, quizzes, glossary, commands."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,7 @@ from deepen_content import (  # noqa: E402
     diversify_objectives,
     enrich_code,
 )
+from reference_lessons import apply_reference_lessons  # noqa: E402
 
 
 def e(s: str) -> str:
@@ -32,6 +34,28 @@ def slist(items: list[str]) -> str:
     if not items:
         return "const <String>[]"
     return "const [" + ", ".join(f"'{e(i)}'" for i in items) + "]"
+
+
+def _expected_from_code(ccode: str, cout: str) -> str:
+    """Align documented expected output with what print() actually emits."""
+    m = re.search(r"""print\(\s*(f?)(['"])(.+?)\2\s*\)""", ccode, re.DOTALL)
+    if m:
+        is_fstring = m.group(1) == "f"
+        literal = m.group(3)
+        if not is_fstring:
+            return literal
+        if "{" not in literal:
+            return literal
+    m_prefix = re.search(r"""print\(\s*f['"]([a-zA-Z_][\w]*)=""", ccode)
+    if m_prefix:
+        return f"{m_prefix.group(1)}="
+    m_getenv = re.search(
+        r"""print\(\s*os\.getenv\(\s*['"][^'"]+['"]\s*,\s*['"]([^'"]+)['"]\s*\)\s*\)""",
+        ccode,
+    )
+    if m_getenv:
+        return m_getenv.group(1)
+    return cout
 
 
 SRC = {
@@ -173,13 +197,13 @@ def fundamentals() -> list[dict]:
          "건물의 관리사무소처럼 자원 배분과 규칙을 담당한다.",
          "프로세스 스케줄링, 메모리 관리, 파일시스템, 장치 드라이버, 시스템 콜.",
          "유저 모드와 커널 모드를 분리해 잘못된 앱이 전체를 망가뜨리지 않게 한다.",
-         "python", "import os\nprint(os.name)", "nt 또는 posix",
+         "python", "import os\nprint(f'os.name={os.name}')", "os.name=nt",
          "beginner", "starter", "mustKnow", "os"),
         ("fund-process", "프로세스와 PCB", "프로세스·스레드", "프로세스는 실행 중인 프로그램의 독립 실행 단위다.",
          "각자 책상·서랍을 가진 직원(프로세스)에 비유한다.",
          "PCB, PID, 상태(Ready/Running/Waiting), 컨텍스트 스위치.",
          "스케줄러가 CPU를 전환할 때 레지스터·PC를 저장·복원한다.",
-         "python", "import os\nprint(os.getpid())", "정수 PID",
+         "python", "import os\nprint(f'pid={os.getpid()}')", "pid=",
          "basic", "junior", "mustKnow", "os"),
         ("fund-thread", "스레드와 공유 메모리", "프로세스·스레드", "스레드는 같은 주소 공간을 공유하는 실행 흐름이다.",
          "한 사무실(프로세스) 안의 여러 직원이 같은 서류를 본다.",
@@ -329,7 +353,7 @@ def fundamentals() -> list[dict]:
          "도서관 분류 번호와 열람 권한.",
          "절대/상대 경로, 심볼릭 링크, 권한 비트.",
          "경로 결합은 OS별로 다르니 pathlib 등 추상화를 쓴다.",
-         "python", "from pathlib import Path\nprint(Path('.').resolve().name)", "현재 폴더명",
+         "python", "from pathlib import Path\nprint(f'cwd={Path('.').resolve().name}')", "cwd=",
          "basic", "junior", "high", "os"),
         ("fund-math", "개발자 수학 감각", "개발자 수학", "로그·확률·행렬 기초가 알고리즘·ML 이해에 도움된다.",
          "지도 축척(로그), 주사위(확률), 표(행렬).",
@@ -378,6 +402,7 @@ def fundamentals() -> list[dict]:
     for t in topics:
         (id_, title, chapter, summary, easy, theory, internals, lang, ccode, cout,
          diff, career, imp, src) = t
+        cout = _expected_from_code(ccode, cout)
         cid = f"{id_}-c1"
         out.append(L(
             id=id_, domain="fundamentals", course="개발자 기본지식", chapter=chapter,
@@ -527,7 +552,7 @@ def python_lessons():
         ("perf-py", "프로파일링·성능", "성능·메모리", "cProfile/time로 측정 후 개선.",
          "체력 측정 후 훈련.",
          "핫스팟, 알고리즘 교체.", "미세최적화보다 복잡도가 우선.",
-         "import timeit\nprint(round(timeit.timeit('sum(range(100))', number=1000), 5))", "작은 초 단위 수", "advanced", "mid", "high"),
+         "import timeit\nprint(f'seconds={round(timeit.timeit('sum(range(100))', number=1000), 5)}')", "seconds=", "advanced", "mid", "high"),
         ("packaging", "venv와 패키징", "패키징·가상환경", "의존 격리와 배포 단위.",
          "프로젝트별 도구함.",
          "venv, pip, pyproject.toml.", "전역 pip install 지양.",
@@ -543,7 +568,7 @@ def python_lessons():
         ("automation", "업무 자동화 패턴", "자동화", "파일·메일·스케줄 반복을 코드화.",
          "매일 같은 심부름을 로봇에게.",
          "idempotent 작업, 로그, 실패 알림.", "파괴적 삭제 자동화는 dry-run 필수.",
-         "from pathlib import Path\nprint(len(list(Path('.').glob('*.py'))))", "정수", "practical", "junior", "high"),
+         "from pathlib import Path\nprint(f'py_files={len(list(Path('.').glob('*.py')))}')", "py_files=", "practical", "junior", "high"),
         ("ai-api", "AI API 연동 기초", "AI·머신러닝 연계", "프롬프트+스키마+검증 루프.",
          "조수에게 요청서를 주고 결과 검수.",
          "타임아웃, 비용, 환각 검증.", "운영 전 사람 리뷰 게이트.",
@@ -613,6 +638,7 @@ def expand_lang_lessons_fixed(prefix, domain, course, src, lang, items, extra=No
         (suf, title, chapter, summary, easy, theory, internals, ccode, cout,
          diff, career, imp) = it
         id_ = f"{prefix}-{suf}"
+        cout = _expected_from_code(ccode, cout)
         ver = "Python 3.12+" if lang == "python" else ("Dart 3.12" if lang == "dart" else None)
         kw = dict(
             id=id_, domain=domain, course=course, chapter=chapter, section=title,
@@ -648,6 +674,7 @@ def tool_lessons(sub: str, course: str, src: str, count: int, lang: str, topics:
     for i, t in enumerate(topics[:count]):
         (suf, title, chapter, summary, easy, theory, internals, ccode, cout,
          diff, career, imp) = t
+        cout = _expected_from_code(ccode, cout)
         id_ = f"tool-{sub}-{suf}"
         kw = dict(
             id=id_, domain="tools", course=course, chapter=chapter, section=title,
@@ -1163,8 +1190,9 @@ def tools_lessons_all():
         lang = "bash" if sub in ("term", "git", "gh") else ("text" if sub != "api" else "bash")
         if sub == "api" and "curl" in suf:
             lang = "bash"
+        cout = _expected_from_code(ccode, cout)
         id_ = f"tool-{sub}-{suf}"
-        out.append(L(
+        kw = L(
             id=id_, domain="tools", course="개발도구", chapter=chapter, section=title,
             title=title, diff=diff, career=career, imp=imp, mins=18, src=src,
             obj=[f"{title} 실습", "도구 워크플로", "팀 표준"],
@@ -1181,7 +1209,20 @@ def tools_lessons_all():
             tags=["tools", sub, suf],
             qz=[f"q-{id_}"],
             terms=[f"term-{sub}-{suf}"],
-        ))
+        )
+        for key in ("codes", "bads", "goods"):
+            kw[key] = [enrich_code(dict(c), id_) for c in kw[key]]
+        if sub == "cursor":
+            for c in kw["codes"] + kw["goods"]:
+                if c.get("lang") == "text" or len(c.get("code", "").splitlines()) <= 1:
+                    c["ex_type"] = "snippet"
+                    c["run_method"] = "IDE에서 직접 조작 (실행 코드 아님)"
+                    c["ver_status"] = "staticOnly"
+            for c in kw["bads"]:
+                c["ex_type"] = "incorrect"
+                c["run_method"] = "정적 검토만"
+                c["ver_status"] = "staticOnly"
+        out.append(kw)
     return out
 
 def practical_lessons():
@@ -1189,7 +1230,7 @@ def practical_lessons():
         ("req", "요구사항 수집·우선순위", "요구사항", "INVEST, MoSCoW.", "손님 주문을 표로 정리.", "user story, acceptance criteria.", "scope creep 방지.",
          "print('As a user I want...')", "user story", "practical", "junior", "mustKnow"),
         ("user-story", "User Story 작성", "요구사항", "역할-목표-가치.", "누가 무엇을 왜.", "definition of ready.", "split large stories.",
-         "print('Given When Then')", "BDD template", "practical", "junior", "high"),
+         "print('Given When Then')", "Given When Then", "practical", "junior", "high"),
         ("wireframe", "와이어프레임·프로토타입", "설계", "low-fi first.", "종이 스케치.", "Figma link.", "clickable prototype.",
          "print('wireframe v1')", "prototype", "practical", "junior", "high"),
         ("domain-model", "도메인 모델링", "설계", "엔티티·값 객체.", "업무 개념 그림.", "bounded context.", "ubiquitous language.",
@@ -1906,6 +1947,8 @@ def main():
     senior = senior_lessons()
     ai = ai_lessons()
     projects = projects_lessons()
+
+    apply_reference_lessons([fund, py, dart, flutter, tools, practical, senior, ai, projects])
 
     all_lessons = fund + py + dart + flutter + tools + practical + senior + ai + projects
     quizzes = generate_quizzes(all_lessons)

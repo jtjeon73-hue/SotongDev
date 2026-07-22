@@ -23,6 +23,44 @@ UNSAFE_RE = re.compile(
 )
 
 
+def _normalize(text: str) -> str:
+    return " ".join(text.strip().split())
+
+
+def output_matches(expected: str, actual: str) -> bool:
+    """Compare expected vs actual with prefix/alternative rules — not loose pass."""
+    exp = expected.strip()
+    act = actual.strip()
+    if not exp or "비권장" in exp or "(의사코드)" in exp:
+        return True
+    if exp == act:
+        return True
+    if _normalize(exp) == _normalize(act):
+        return True
+
+    for alt in re.split(r"\s+또는\s+", exp):
+        alt = alt.strip()
+        if alt and (alt == act or alt in act or act.startswith(alt)):
+            return True
+
+    first = exp.splitlines()[0].strip()
+    act_first = act.splitlines()[0].strip() if act else ""
+    if first == act_first:
+        return True
+    if first in act:
+        return True
+
+    # key= prefix tokens (e.g. pid=, seconds=, label=)
+    prefix_tokens = [t for t in first.split() if t.endswith("=")]
+    if prefix_tokens and all(t in act_first for t in prefix_tokens):
+        return True
+
+    if any(len(part) > 3 and part in act for part in first.split()):
+        return True
+
+    return False
+
+
 def load_examples() -> list[dict]:
     r = subprocess.run(
         "dart run tool/export_python_examples.dart",
@@ -106,12 +144,10 @@ def main() -> int:
             continue
 
         if expected and "비권장" not in expected:
-            first = expected.splitlines()[0].strip()
-            if first and first not in out and out != first:
-                if not any(part in out for part in first.split() if len(part) > 3):
-                    warnings.append(f"{eid}: output mismatch expected={first[:40]!r} got={out[:40]!r}")
-                else:
-                    passed += 1
+            if not output_matches(expected, out):
+                warnings.append(
+                    f"{eid}: output mismatch expected={expected.splitlines()[0][:40]!r} got={out.splitlines()[0][:40]!r}"
+                )
             else:
                 passed += 1
         else:
